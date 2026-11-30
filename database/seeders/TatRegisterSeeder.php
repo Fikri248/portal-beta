@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\Gender;
 use App\Enums\RecommendationExecution;
 use App\Enums\TatRecommendation;
+use App\Enums\TatRegisterStatus;
 use App\Models\Bnnk;
 use App\Models\NarcoticType;
 use App\Models\TatRegister;
@@ -199,8 +200,15 @@ class TatRegisterSeeder extends Seeder
     {
         $attributes = array_merge($this->commonAttributes($attributes), $attributes);
 
-        $factory = TatRegister::factory()->for($bnnk);
-        $record = ($final ? $factory->final() : $factory->draft())->create($attributes);
+        $record = new TatRegister;
+        $record->forceFill(array_merge([
+            'bnnk_id' => $bnnk->id,
+            'status' => $final ? TatRegisterStatus::Final : TatRegisterStatus::Draft,
+            'nik' => null,
+            'foto_klien' => null,
+            'keterangan' => null,
+        ], $attributes));
+        $record->save();
 
         foreach ($narcotics as [$typeId, $quantity, $unitId]) {
             $record->narcotics()->create([
