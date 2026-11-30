@@ -5,16 +5,16 @@
 @section('content')
     @php($exportQuery = request()->except('page'))
 
-    <x-page-header title="Laporan Register TAT" description="Rekap Register TAT Final berdasarkan tanggal pelaksanaan. Data arsip dan Draft tidak termasuk dalam laporan normal.">
+    <x-page-header title="Laporan Register TAT" description="Rekap register berstatus Final menurut tanggal pelaksanaan. Draft dan data arsip tidak ikut dihitung.">
         <x-slot:actions>
-            <div class="flex flex-wrap gap-2">
-                <a href="{{ route('reports.tat.export.excel', $exportQuery) }}" class="inline-flex h-10 items-center rounded-lg border border-emerald-200 bg-emerald-50 px-4 text-sm font-semibold text-emerald-700 hover:bg-emerald-100">Export Excel</a>
-                <a href="{{ route('reports.tat.export.pdf', $exportQuery) }}" class="inline-flex h-10 items-center rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800">Export PDF</a>
+            <div class="flex flex-wrap items-center justify-end gap-2 sm:flex-nowrap">
+                <a href="{{ route('reports.tat.export.excel', $exportQuery) }}" class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg border border-emerald-200 bg-emerald-50 px-4 text-sm font-semibold text-emerald-700 hover:bg-emerald-100" style="text-decoration: none;">Ekspor Excel</a>
+                <a href="{{ route('reports.tat.export.pdf', $exportQuery) }}" class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white transition hover:opacity-90" style="background-color: #0984E2; border-radius: 0.5rem; text-decoration: none;">Ekspor PDF</a>
             </div>
         </x-slot:actions>
     </x-page-header>
 
-    <x-card title="Filter Laporan" description="Gunakan tanggal pelaksanaan sebagai periode laporan.">
+    <x-card title="Filter Laporan" description="Periode laporan dihitung dari tanggal pelaksanaan.">
         <form method="GET" action="{{ route('reports.tat.index') }}" class="space-y-5">
             <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 <x-form.input name="start_date" label="Tanggal Mulai" type="date" :value="$filters['start_date'] ?? ''" />
@@ -25,34 +25,46 @@
                 <x-form.select name="recommendation" label="Rekomendasi" :options="$recommendationOptions" :value="$filters['recommendation'] ?? ''" placeholder="Semua rekomendasi" />
                 <x-form.select name="execution" label="Pelaksanaan" :options="$executionOptions" :value="$filters['execution'] ?? ''" placeholder="Semua pelaksanaan" />
                 <x-form.select name="narcotic_type_id" label="Jenis Narkotika" :options="$narcoticTypes->pluck('name', 'id')->all()" :value="$filters['narcotic_type_id'] ?? ''" placeholder="Semua jenis narkotika" />
-                <x-form.input name="search" label="Nama / No Register" :value="$filters['search'] ?? ''" placeholder="Cari pada tabel laporan" />
+                <x-form.input name="search" label="Nama / No Register" :value="$filters['search'] ?? ''" placeholder="Ketik nama atau nomor register" />
             </div>
             <div class="flex flex-wrap justify-end gap-2">
-                <a href="{{ route('reports.tat.index') }}" class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
+                <a href="{{ route('reports.tat.index') }}" class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50" style="text-decoration: none;">Reset</a>
                 <x-button type="submit">Terapkan Filter</x-button>
             </div>
         </form>
     </x-card>
 
     @php($recommendationCards = [
-        ['label' => 'Total Data', 'value' => $summary['total']],
-        ['label' => 'Rawat Jalan', 'value' => $summary['recommendations'][\App\Enums\TatRecommendation::RawatJalan->value]],
-        ['label' => 'Rawat Inap', 'value' => $summary['recommendations'][\App\Enums\TatRecommendation::RawatInap->value]],
-        ['label' => 'Rehab Lapas/Rutan', 'value' => $summary['recommendations'][\App\Enums\TatRecommendation::RehabLapasRutan->value]],
-        ['label' => 'Tidak Rehab', 'value' => $summary['recommendations'][\App\Enums\TatRecommendation::TidakRehab->value]],
+        ['label' => 'Total Data', 'value' => $summary['total'], 'color' => '#0984E2'],
+        ['label' => 'Rawat Jalan', 'value' => $summary['recommendations'][\App\Enums\TatRecommendation::RawatJalan->value], 'color' => '#16a34a'],
+        ['label' => 'Rawat Inap', 'value' => $summary['recommendations'][\App\Enums\TatRecommendation::RawatInap->value], 'color' => '#0284c7'],
+        ['label' => 'Rehab Lapas/Rutan', 'value' => $summary['recommendations'][\App\Enums\TatRecommendation::RehabLapasRutan->value], 'color' => '#d97706'],
+        ['label' => 'Tidak Rehab', 'value' => $summary['recommendations'][\App\Enums\TatRecommendation::TidakRehab->value], 'color' => '#64748b'],
     ])
-    <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        @foreach($recommendationCards as $card)
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-slate-500">{{ $card['label'] }}</p>
-                <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ $card['value'] }}</p>
-            </div>
-        @endforeach
-    </div>
-    <div class="mt-4 flex flex-wrap gap-3 text-sm">
-        <span class="rounded-full bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700">Dilaksanakan: {{ $summary['executions'][\App\Enums\RecommendationExecution::Dilaksanakan->value] }}</span>
-        <span class="rounded-full bg-slate-100 px-3 py-1.5 font-semibold text-slate-700">Tidak Dilaksanakan: {{ $summary['executions'][\App\Enums\RecommendationExecution::TidakDilaksanakan->value] }}</span>
-    </div>
+    <section class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <dl class="kpi-strip">
+            @foreach($recommendationCards as $card)
+                <div class="kpi-cell">
+                    <dt class="flex items-center justify-center gap-2 text-center text-sm font-medium text-slate-600">
+                        <span class="inline-block h-2.5 w-2.5 shrink-0 rounded-sm" style="background-color: {{ $card['color'] }}; width: 10px; height: 10px; border-radius: 2px;"></span>
+                        <span>{{ $card['label'] }}</span>
+                    </dt>
+                    <dd class="mt-2 text-center text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl" style="font-variant-numeric: tabular-nums; line-height: 1.1;">{{ number_format((int) $card['value'], 0, ',', '.') }}</dd>
+                </div>
+            @endforeach
+        </dl>
+        <div class="flex flex-wrap items-center gap-4 border-t border-slate-100 bg-slate-50/70 px-5 py-3 text-xs text-slate-600">
+            <span class="font-medium text-slate-500">Pelaksanaan Rekomendasi:</span>
+            <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                Dilaksanakan: {{ number_format((int) $summary['executions'][\App\Enums\RecommendationExecution::Dilaksanakan->value]) }}
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
+                <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                Tidak Dilaksanakan: {{ number_format((int) $summary['executions'][\App\Enums\RecommendationExecution::TidakDilaksanakan->value]) }}
+            </span>
+        </div>
+    </section>
 
     <div class="mt-6">
         @if($records->count())
@@ -60,69 +72,82 @@
                 <x-slot:colgroup>
                     <colgroup>
                         @if(auth()->user()->isBnnp())
-                            <col style="width: 6%">
-                            <col style="width: 14%">
+                            <col style="width: 6.5%">
                             <col style="width: 10%">
-                            <col style="width: 11%">
-                            <col style="width: 12%">
+                            <col style="width: 11.5%">
+                            <col style="width: 10.5%">
+                            <col style="width: 10.5%">
+                            <col style="width: 15%">
+                            <col style="width: 10%">
                             <col style="width: 13%">
-                            <col style="width: 11%">
-                            <col style="width: 11%">
-                            <col style="width: 12%">
+                            <col style="width: 13%">
                         @else
                             <col style="width: 7%">
-                            <col style="width: 16%">
                             <col style="width: 12%">
                             <col style="width: 13%">
-                            <col style="width: 15%">
-                            <col style="width: 12%">
-                            <col style="width: 12%">
+                            <col style="width: 11%">
+                            <col style="width: 15.5%">
+                            <col style="width: 11.5%">
                             <col style="width: 13%">
+                            <col style="width: 17%">
                         @endif
                     </colgroup>
                 </x-slot:colgroup>
                 <x-slot:head>
                     <tr>
-                        <th class="table-head whitespace-nowrap px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">NO/BLN</th>
-                        <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">NO REGISTER</th>
-                        <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Nama</th>
+                        <th class="table-head whitespace-nowrap px-5 py-3 text-center font-semibold text-slate-600">No. BLN</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">No Register</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Nama</th>
                         @if(auth()->user()->isBnnp())
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">BNNK</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">BNNK</th>
                         @endif
-                        <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Tgl Pelaksanaan</th>
-                        <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Jenis Narkotika</th>
-                        <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Rekomendasi</th>
-                        <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Pelaksanaan</th>
-                        <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Hasil Rekom TAT</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Tanggal Pelaksanaan</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Jenis Narkotika</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Rekomendasi</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Pelaksanaan</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Hasil Rekom TAT</th>
                     </tr>
                 </x-slot:head>
                 @foreach($records as $record)
                     <tr class="align-top hover:bg-slate-50">
-                        <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->no_bln ?? '—' }}</td>
+                        <td class="table-cell whitespace-nowrap px-5 py-4 text-center text-slate-600">{{ $record->no_bln ?? '—' }}</td>
                         <td class="table-cell whitespace-nowrap px-5 py-4 font-semibold text-slate-800"><a href="{{ route('tat-registers.show', $record) }}" class="hover:underline">{{ $record->no_register ?? '—' }}</a></td>
-                        <td class="table-cell px-5 py-4 text-slate-700">{{ $record->nama ?? 'Belum diisi' }}<div class="table-sub mt-1 text-slate-400">{{ $record->nik ?? 'NIK belum tersedia' }}</div></td>
+                        <td class="table-cell px-5 py-4 text-slate-700">
+                            <span class="font-medium text-slate-900">{{ $record->nama ?? 'Belum diisi' }}</span>
+                            <div class="table-sub mt-0.5 font-mono text-slate-400">{{ $record->nik ?? 'NIK belum tersedia' }}</div>
+                        </td>
                         @if(auth()->user()->isBnnp())
                             <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->bnnk->name }}</td>
                         @endif
-                        <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->tanggal_pelaksanaan?->format('d M Y') ?? '—' }}</td>
+                        <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->tanggal_pelaksanaan?->translatedFormat('d M Y') ?? '—' }}</td>
                         <td class="table-cell px-5 py-4 text-slate-600">
                             @if($record->narcotics->isEmpty())
                                 <span class="text-slate-400">—</span>
                             @else
                                 <div class="space-y-1">
                                     @foreach($record->narcotics as $narcotic)
-                                        <div>{{ $narcotic->narcoticType?->name ?? '—' }}@if($narcotic->jumlah !== null)<span class="table-sub text-slate-400"> ({{ number_format((float) $narcotic->jumlah, 3, '.', '') }} {{ $narcotic->unit?->name ?? '' }})</span>@endif</div>
+                                        <div>
+                                            <div>{{ $narcotic->narcoticType?->name ?? '—' }}</div>
+                                            @if($narcotic->jumlah !== null)
+                                                <div class="table-sub mt-0.5 text-slate-400">({{ number_format((float) $narcotic->jumlah, 3, '.', '') }} {{ $narcotic->unit?->name ?? '' }})</div>
+                                            @endif
+                                        </div>
                                     @endforeach
                                 </div>
                             @endif
                         </td>
                         <td class="table-cell px-5 py-4 text-slate-600">{{ $record->rekomendasi_tat?->label() ?? '—' }}</td>
                         <td class="table-cell px-5 py-4 text-slate-600">{{ $record->pelaksanaan_rekomendasi?->label() ?? '—' }}</td>
-                        <td class="table-cell max-w-xs px-5 py-4 text-slate-600">{{ $record->hasil_rekom_tat ?? '—' }}</td>
+                        <td class="table-cell px-5 py-4 leading-relaxed text-slate-600">{{ $record->hasil_rekom_tat ?? '—' }}</td>
                     </tr>
                 @endforeach
             </x-table>
-            <div class="mt-5 flex flex-wrap items-center justify-between gap-3"><x-pagination-per-page :value="$perPage ?? 25" />{{ $records->links() }}</div>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <x-pagination-per-page :value="$perPage ?? 25" />
+                <div class="table-pagination-links ml-auto flex max-w-full items-center justify-end">
+                    {{ $records->links() }}
+                </div>
+            </div>
         @else
             <x-empty-state title="Tidak ada data laporan" description="Tidak ditemukan data Register TAT sesuai filter yang dipilih." />
         @endif

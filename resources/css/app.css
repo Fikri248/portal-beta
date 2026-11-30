@@ -6,7 +6,7 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
     /* Palet biru khas BNN — diukur langsung dari logo resmi (color-picker).
        Biru muda (dasar logo): #0984E2 · Biru tua (ring): #0A0A64 · Kuning lis: #FCCF00 */
@@ -78,50 +78,55 @@
         .table-pin-last > tbody > tr > td:last-child { position: static; box-shadow: none; }
     }
 
-    /* Laporan mempunyai sembilan kolom. Pada desktop, ruang sel dan tipografi
-       dipadatkan agar tabel tidak memperlebar halaman saat zoom-out. */
+    /* Tabel adaptif: muat 100% di desktop tanpa horizontal scroll, dengan skala
+       tipografi & padding bertingkat (1024px, 1280px, 1536px) agar teks tetap
+       terbaca rapi dan tidak memotong kata di kolom sempit. */
     @media (min-width: 1024px) {
         .table-scroll-adaptive > .adaptive-table {
             min-width: 0;
             width: 100%;
             table-layout: fixed;
         }
-        /* Header dan isi hanya boleh wrap antar-kata, bukan di tengah kata
-           (menghindari "REKOMENDA SI", "PELAKSANA AN", "Lemba ga").
-           Token panjang tanpa spasi (mis. NO REGISTER) tetap boleh pecah
-           bila melebihi lebar kolom lewat overflow-wrap: break-word. */
         .table-scroll-adaptive > .adaptive-table > thead > tr > th {
             white-space: normal;
             word-break: normal;
-            overflow-wrap: break-word;
+            overflow-wrap: normal;
             hyphens: none;
             text-wrap: balance;
             text-align: center;
-            vertical-align: bottom;
-            padding: 0.5rem 0.375rem;
-            font-size: 0.625rem;
-            line-height: 0.875rem;
+            vertical-align: middle;
+            padding: 0.5625rem 0.25rem;
+            font-size: 0.65625rem;
+            line-height: 0.95rem;
             letter-spacing: 0;
         }
         .table-scroll-adaptive > .adaptive-table > tbody > tr > td {
             white-space: normal;
             word-break: normal;
             overflow-wrap: break-word;
-            padding: 0.75rem;
-            font-size: 0.8125rem;
+            hyphens: none;
+            padding: 0.625rem 0.3125rem;
+            font-size: 0.75rem;
             line-height: 1.25rem;
         }
         .table-scroll-adaptive > .adaptive-table > tbody > tr > td .text-xs,
-        .table-scroll-adaptive > .adaptive-table > tbody > tr > td .table-sub { font-size: 0.6875rem; line-height: 1rem; }
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td .table-sub { font-size: 0.65625rem; line-height: 0.95rem; }
         .table-scroll-adaptive > .adaptive-table.table-pin-first > thead > tr > th:first-child,
         .table-scroll-adaptive > .adaptive-table.table-pin-first > tbody > tr > td:first-child,
         .table-scroll-adaptive > .adaptive-table.table-pin-last > thead > tr > th:last-child,
         .table-scroll-adaptive > .adaptive-table.table-pin-last > tbody > tr > td:last-child { position: static; box-shadow: none; }
     }
 
+    @media (min-width: 1280px) {
+        .table-scroll-adaptive > .adaptive-table > thead > tr > th { padding: 0.625rem 0.5rem; font-size: 0.6875rem; line-height: 1rem; }
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td { padding: 0.75rem 0.5rem; font-size: 0.8125rem; line-height: 1.35rem; }
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td .text-xs,
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td .table-sub { font-size: 0.6875rem; line-height: 1rem; }
+    }
+
     @media (min-width: 1536px) {
-        .table-scroll-adaptive > .adaptive-table > thead > tr > th { padding-inline: 1rem; font-size: 0.75rem; }
-        .table-scroll-adaptive > .adaptive-table > tbody > tr > td { padding: 1rem; font-size: 0.875rem; line-height: 1.375rem; }
+        .table-scroll-adaptive > .adaptive-table > thead > tr > th { padding: 0.75rem; font-size: 0.75rem; }
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td { padding: 0.875rem 0.75rem; font-size: 0.875rem; line-height: 1.4rem; }
         .table-scroll-adaptive > .adaptive-table > tbody > tr > td .text-xs,
         .table-scroll-adaptive > .adaptive-table > tbody > tr > td .table-sub { font-size: 0.75rem; line-height: 1.125rem; }
     }
@@ -155,22 +160,79 @@
         .table-scroll-adaptive > .adaptive-table > thead > tr > th.table-head,
         .table-scroll-adaptive > .adaptive-table > tbody > tr > td.table-cell { white-space: normal; }
         .table-scroll-adaptive > .adaptive-table > thead > tr > th.table-head {
-            padding: 0.5rem 0.375rem;
-            font-size: 0.625rem;
-            line-height: 0.875rem;
+            padding: 0.5625rem 0.25rem;
+            font-size: 0.65625rem;
+            line-height: 0.95rem;
             letter-spacing: 0;
             text-align: center;
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
         }
         /* Kolom pendek (NO/BLN) tidak boleh wrap — paksa satu baris. */
         .table-scroll-adaptive > .adaptive-table > thead > tr > th.table-head.whitespace-nowrap { white-space: nowrap; }
         .table-scroll-adaptive > .adaptive-table > tbody > tr > td.table-cell {
-            padding: 0.75rem;
-            font-size: 0.8125rem;
+            padding: 0.625rem 0.3125rem;
+            font-size: 0.75rem;
             line-height: 1.25rem;
+            overflow-wrap: break-word;
+            word-break: normal;
+            hyphens: none;
+        }
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td .table-sub {
+            font-size: 0.65625rem;
+            line-height: 0.95rem;
+        }
+    }
+
+    @media (min-width: 1280px) {
+        .table-scroll-adaptive > .adaptive-table > thead > tr > th.table-head {
+            padding: 0.625rem 0.5rem;
+            font-size: 0.6875rem;
+            line-height: 1rem;
+        }
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td.table-cell {
+            padding: 0.75rem 0.5rem;
+            font-size: 0.8125rem;
+            line-height: 1.35rem;
         }
         .table-scroll-adaptive > .adaptive-table > tbody > tr > td .table-sub {
             font-size: 0.6875rem;
             line-height: 1rem;
         }
+    }
+
+    @media (min-width: 1536px) {
+        .table-scroll-adaptive > .adaptive-table > thead > tr > th.table-head {
+            padding: 0.75rem;
+            font-size: 0.75rem;
+        }
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td.table-cell {
+            padding: 0.875rem 0.75rem;
+            font-size: 0.875rem;
+            line-height: 1.4rem;
+        }
+        .table-scroll-adaptive > .adaptive-table > tbody > tr > td .table-sub {
+            font-size: 0.75rem;
+            line-height: 1.125rem;
+        }
+    }
+
+    /* Pagination tabel sejajar di sisi kanan (mentok kanan) dan ringkas agar muat satu baris */
+    .table-pagination-links > nav > div:last-child {
+        gap: 0.75rem;
+        justify-content: flex-end;
+    }
+    .table-pagination-links > nav p {
+        white-space: nowrap;
+    }
+    .table-pagination-links > nav span.inline-flex > a,
+    .table-pagination-links > nav span.inline-flex > span > span {
+        padding: 0.4375rem 0.6875rem;
+    }
+    .table-pagination-links > nav span.inline-flex > a[rel="prev"],
+    .table-pagination-links > nav span.inline-flex > a[rel="next"],
+    .table-pagination-links > nav span.inline-flex > span[aria-disabled="true"]:has(svg) > span {
+        padding: 0.4375rem 0.5rem;
     }
 }

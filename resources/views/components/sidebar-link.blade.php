@@ -1,5 +1,10 @@
 @props(['active' => false, 'href' => '#', 'disabled' => false])
-<a href="{{ $disabled ? '#' : $href }}" @if($disabled) aria-disabled="true" tabindex="-1" @endif class="group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition {{ $disabled ? 'cursor-not-allowed text-slate-400' : ($active ? 'bg-bnn-600 text-white shadow-sm' : 'text-slate-600 hover:bg-bnn-50 hover:text-bnn-800') }}">
-    <span class="flex h-5 w-5 items-center justify-center {{ $active ? 'text-bnn-100' : 'text-slate-400 group-hover:text-bnn-600' }}">{{ $icon }}</span>
-    <span>{{ $slot }}</span>
+<a href="{{ $disabled ? '#' : $href }}"
+   @if($disabled) aria-disabled="true" tabindex="-1" @endif
+   class="group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] transition-all duration-150 {{ $disabled ? 'cursor-not-allowed opacity-40 text-slate-500' : ($active ? 'text-white font-bold shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/10') }}"
+   style="display: flex; align-items: center; gap: 0.75rem; border-radius: 0.75rem; padding: 0.625rem 0.875rem; text-decoration: none; {{ $active ? 'background-color: #0984E2; color: #ffffff;' : '' }}">
+    <span class="flex h-5 w-5 shrink-0 items-center justify-center transition-colors {{ $active ? 'text-white' : 'text-slate-400 group-hover:text-white' }}" style="display: flex; width: 1.25rem; height: 1.25rem; flex-shrink: 0; align-items: center; justify-content: center;">
+        {{ $icon }}
+    </span>
+    <span class="truncate font-semibold" style="font-weight: 600; font-size: 13px;">{{ $slot }}</span>
 </a>

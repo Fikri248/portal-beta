@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Preview Import — Portal TAT')
+@section('title', 'Pratinjau Import — Portal TAT')
 
 @section('content')
 @php($rows = $payload['rows'] ?? [])
-<x-page-header title="Preview Import Excel" description="Seluruh baris telah lolos validasi. Periksa kembali sebelum menyimpan." />
+<x-page-header title="Pratinjau Import Excel" description="Semua baris lolos validasi. Periksa sekali lagi sebelum data disimpan." />
 
 <x-alert type="warning" class="mb-6">
     <p class="font-semibold">Konfirmasi diperlukan.</p>
-    <p class="mt-1">Import akan menyimpan {{ count($rows) }} data sebagai Final untuk {{ $payload['bnnk_name'] }}. Proses bersifat all-or-nothing.</p>
+    <p class="mt-1">Import akan menyimpan {{ count($rows) }} data sebagai Final untuk {{ $payload['bnnk_name'] }}. Jika ada satu baris yang gagal, seluruh data batal disimpan.</p>
 </x-alert>
 
-<x-card title="Ringkasan Import" description="Token preview hanya berlaku sementara dan terikat pada akun Anda.">
+<x-card title="Ringkasan Import" description="Pratinjau ini hanya berlaku sementara dan hanya untuk akun Anda.">
     <dl class="grid gap-4 text-sm sm:grid-cols-3">
         <div><dt class="text-slate-500">BNNK Tujuan</dt><dd class="mt-1 font-semibold text-slate-800">{{ $payload['bnnk_name'] }}</dd></div>
         <div><dt class="text-slate-500">Jumlah Data</dt><dd class="mt-1 font-semibold text-slate-800">{{ count($rows) }} baris</dd></div>
@@ -23,16 +23,16 @@
     <x-table minWidth="1280px" :stickyFirst="true">
         <x-slot:head>
             <tr>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Baris Excel</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">NO REGISTER</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">NO/BLN</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Nama</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Tanggal Lahir</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Pelaksanaan</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Pasal yang Disangkakan</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Narkotika</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Rekomendasi</th>
-                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Eksekusi</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">Baris Excel</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">No Register</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">NO/BLN</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">Nama</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">Tanggal Lahir</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">Pelaksanaan</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">Pasal yang Disangkakan</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">Narkotika</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">Rekomendasi</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-slate-600">Eksekusi</th>
             </tr>
         </x-slot:head>
         @foreach($rows as $row)
@@ -47,7 +47,7 @@
                 <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">{{ $register['tanggal_lahir'] }}</td>
                 <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">{{ $register['tanggal_pelaksanaan'] }}</td>
                 <td class="px-5 py-4 text-sm text-slate-600">{{ $register['pasal_yang_disangkakan'] ?? '—' }}</td>
-                <td class="px-5 py-4 text-sm text-slate-600">@forelse($row['narcotics'] as $narcotic){{ $narcotic['type_name'] }}@if($narcotic['jumlah'] !== null) · {{ $narcotic['jumlah'] }} {{ $narcotic['unit_name'] }}@endif @empty—@endforelse</td>
+                <td class="px-5 py-4 text-sm text-slate-600">@forelse($row['narcotics'] as $narcotic){{ $narcotic['type_name'] }}@if($narcotic['jumlah'] !== null) ({{ $narcotic['jumlah'] }} {{ $narcotic['unit_name'] }})@endif @empty—@endforelse</td>
                 <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">{{ $recommendation?->label() ?? '—' }}</td>
                 <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">{{ $execution?->label() ?? '—' }}</td>
             </tr>

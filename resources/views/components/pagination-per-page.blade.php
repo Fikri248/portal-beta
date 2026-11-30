@@ -1,6 +1,6 @@
 @props(['options' => \App\Support\Pagination::options(), 'value' => \App\Support\Pagination::default()])
 
-<form method="GET" action="{{ url()->current() }}" class="flex flex-wrap items-center gap-2 text-sm text-slate-600" data-per-page-form>
+<form method="GET" action="{{ url()->current() }}" class="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm text-slate-600" data-per-page-form>
     @foreach(request()->except(['per_page']) as $key => $param)
         @if($key === 'page')
             @continue
@@ -24,7 +24,7 @@
             aria-expanded="false"
             aria-controls="per-page-select-listbox"
             aria-labelledby="per-page-label"
-            class="inline-flex h-9 min-w-[5.25rem] items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm outline-none transition hover:border-bnn-400 hover:shadow focus:border-bnn-500 focus:ring-2 focus:ring-bnn-200"
+            class="inline-flex h-9 min-w-[4.5rem] items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm outline-none transition hover:border-bnn-400 hover:shadow focus:border-bnn-500 focus:ring-2 focus:ring-bnn-200"
         >
             <span data-select-label class="truncate">{{ $value }}</span>
             <svg data-select-chevron aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200">

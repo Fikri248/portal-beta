@@ -3,24 +3,24 @@
 @section('title', 'Import Excel — Portal TAT')
 
 @section('content')
-<x-page-header title="Import Excel" description="Upload file Register TAT, validasi seluruh data, lalu tinjau sebelum import." />
+<x-page-header title="Import Excel" description="Unggah file Excel, sistem memeriksa seluruh baris, lalu Anda meninjau hasilnya sebelum data disimpan." />
 
-<div class="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+<div class="mb-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
     <div>
         <p class="font-semibold text-slate-800">Gunakan template Register TAT agar format file sesuai.</p>
         <p class="mt-1 text-sm text-slate-500">Tanggal disarankan menggunakan format DD/MM/YYYY.</p>
     </div>
-    <a href="{{ route('tat-registers.import.template') }}" class="inline-flex h-10 items-center justify-center rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-800">Download Template Excel</a>
+    <a href="{{ route('tat-registers.import.template') }}" class="inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-semibold text-white hover:opacity-90" style="background-color: #0984E2;">Unduh Template Excel</a>
 </div>
 
 @if(session('import_errors'))
     @php($summary = session('import_error_summary', ['total' => count(session('import_errors')), 'rows' => 0]))
     <x-alert type="error" class="mb-6">
         <p class="font-semibold">File belum dapat diimpor.</p>
-        <p class="mt-1">Ditemukan {{ $summary['total'] }} masalah pada {{ $summary['rows'] }} baris. Perbaiki Excel lalu upload kembali.</p>
+        <p class="mt-1">Ditemukan {{ $summary['total'] }} masalah pada {{ $summary['rows'] }} baris. Perbaiki file Excel, lalu unggah kembali.</p>
         <div class="mt-4 overflow-x-auto rounded-lg border border-red-200 bg-white" tabindex="0" role="region" aria-label="Tabel error import (geser horizontal untuk melihat seluruh kolom)">
             <table class="responsive-table w-full divide-y divide-red-100 text-left text-sm" style="--table-min-width: 560px">
-                <thead class="bg-red-50 text-xs uppercase tracking-wide text-red-700">
+                <thead class="bg-red-50 text-xs font-semibold text-red-700">
                     <tr><th class="px-4 py-3">Baris</th><th class="px-4 py-3">Field</th><th class="px-4 py-3">Masalah</th></tr>
                 </thead>
                 <tbody class="divide-y divide-red-100">
@@ -33,7 +33,7 @@
     </x-alert>
 @endif
 
-<x-card title="Upload File Register TAT" description="File akan divalidasi utuh. Tidak ada baris yang disimpan sebelum Anda mengonfirmasi preview.">
+<x-card title="Unggah File Register TAT" description="File akan divalidasi utuh. Belum ada data yang disimpan sampai Anda mengonfirmasi pratinjau.">
     <form method="POST" action="{{ route('tat-registers.import.validate') }}" enctype="multipart/form-data" class="space-y-5">
         @csrf
         <div>
@@ -59,7 +59,7 @@
         <p><span class="font-semibold text-slate-800">Identitas:</span> NO, NO/BLN, NAMA, NIK, tanggal lahir, jenis kelamin, dan data identitas lainnya.</p>
         <p><span class="font-semibold text-slate-800">TAT:</span> rekomendasi tepat satu pilihan dan pelaksanaan rekomendasi.</p>
         <p><span class="font-semibold text-slate-800">Narkotika:</span> satu jenis, jumlah/berat desimal, dan satuan dari master aktif.</p>
-        <p><span class="font-semibold text-slate-800">Validasi:</span> seluruh baris, duplicate NO REGISTER, dan scoped NO/BLN diperiksa sebelum preview.</p>
+        <p><span class="font-semibold text-slate-800">Validasi:</span> seluruh baris diperiksa, termasuk No Register ganda dan No/BLN per BNNK, sebelum pratinjau.</p>
     </div>
 </x-card>
 @endsection

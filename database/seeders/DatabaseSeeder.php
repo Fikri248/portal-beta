@@ -66,7 +66,7 @@ class DatabaseSeeder extends Seeder
         ])->delete();
 
         $this->call([NarcoticTypeSeeder::class, UnitSeeder::class]);
-        $this->call(TatRegisterSeeder::class);
+        $this->call([TatRegisterSeeder::class, DummyNikTatSeeder::class]);
     }
 }
 
