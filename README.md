@@ -1,22 +1,154 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal TAT — BNNP Jawa Timur
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web pencatatan, pengelolaan, dan pelaporan Register Tim Asesmen Terpadu (TAT) untuk lingkungan BNN Provinsi Jawa Timur dan 18 BNN Kabupaten/Kota (BNNK).
 
-## Portal TAT
+---
 
-Aplikasi Register Tim Asesmen Terpadu (TAT) BNNP Jawa Timur — kelola data Register TAT, Draft, Arsip, Laporan, dan Audit Log sesuai kewenangan BNNP / BNNK.
+## Ringkasan Fitur
 
-### Akun demo (hasil `php artisan db:seed`)
+- **Dashboard Statistik** (`/dashboard`): Ringkasan jumlah berkas (Total, Final, Draft, Arsip, Bulan Ini) serta grafik statistik asesmen menggunakan Chart.js yang otomatis menyesuaikan cakupan peran pengguna.
+- **Manajemen Register TAT** (`/register-tat`): Siklus lengkap berkas TAT meliputi **Final**, **Draft** (`/register-tat/draft`), dan **Arsip / Soft Delete** (`/register-tat/arsip`) beserta fitur pemulihan (`restore`), penomoran otomatis per BNNK/bulan/tahun (`TatNumberService`), dan pencatatan multi-item barang bukti narkotika.
+- **Penyimpanan Foto Klien Privat** (`/register-tat/{tatRegister}/photo`): Foto klien disimpan di disk `local` (`storage/app/private/tat-client-photos`) dan hanya disajikan melalui controller terautentikasi sesuai hak akses unit kerja.
+- **Pencarian Riwayat TAT** (`/register-tat/search`): Pencarian riwayat asesmen berdasarkan NIK atau kombinasi Nama dan Tanggal Lahir untuk mendeteksi klien berulang.
+- **Impor Excel Bertahap (Khusus BNNK)** (`/register-tat/import`): Unduh template `.xlsx`, validasi berkas, pratinjau hasil validasi berbasis token terenkripsi, lalu konfirmasi atau pembatalan impor.
+- **Laporan & Ekspor** (`/laporan/register-tat`): Rekap berkas berstatus Final dengan filter periode tanggal pelaksanaan, BNNK (untuk BNNP), rekomendasi, pelaksanaan, jenis narkotika, dan pencarian teks, lengkap dengan ekspor **Excel (`.xlsx`)** dan **PDF**.
+- **Manajemen Pengguna & Unit BNNK (Khusus BNNP)** (`/users`): Pembuatan akun, pembaruan profil, penambahan satuan kerja BNNK, dan aktivasi/nonaktivasi akun.
+- **Audit Log (Khusus BNNP)** (`/audit-logs`): Pencatatan jejak aktivitas perubahan data beserta filter dan halaman detail.
+- **Lokalisasi Indonesia**: Penamaan hari, bulan, dan format tanggal aplikasi mengikuti locale `id` dan zona waktu `Asia/Jakarta`.
 
-Semua akun demo memakai password yang sama: `password`.
+---
 
-| Role | Nama | Email | Password |
-|------|------|-------|----------|
+## Matriks Hak Akses
+
+| Modul / Rute | BNNP | BNNK |
+|---|---|---|
+| Dashboard (`/dashboard`) | Seluruh BNNK | Unit sendiri |
+| Register TAT Final, Draft, Arsip (`/register-tat`) | Seluruh BNNK | Unit sendiri |
+| Pencarian Riwayat (`/register-tat/search`) | Seluruh BNNK | Unit sendiri |
+| Impor Excel (`/register-tat/import`) | Tidak tersedia | Tersedia |
+| Laporan & Ekspor Excel/PDF (`/laporan/register-tat`) | Seluruh BNNK (dengan filter BNNK) | Unit sendiri |
+| Manajemen User & BNNK (`/users`, `POST /bnnks`) | Tersedia | Tidak tersedia |
+| Audit Log (`/audit-logs`) | Tersedia | Tidak tersedia |
+| Profil & Ubah Password (`/profile`, `/profile/password`) | Tersedia | Tersedia |
+
+---
+
+## Persyaratan Lingkungan
+
+- **PHP 8.3+** (64-bit)
+- **Composer 2**
+- **Node.js 22+** dan **npm**
+- **MySQL 8+**
+
+Ekstensi PHP yang dibutuhkan oleh Laravel, PhpSpreadsheet, dan DomPDF:
+
+`bcmath`, `ctype`, `dom`, `exif`, `fileinfo`, `filter`, `gd`, `iconv`, `intl`, `libxml`, `mbstring`, `pdo_mysql`, `simplexml`, `xml`, `xmlreader`, `xmlwriter`, `zip`, `zlib`
+
+Verifikasi runtime lokal dengan:
+
+```bash
+php -m
+composer check-platform-reqs
+```
+
+---
+
+## Instalasi Lokal
+
+1. Clone repository dan masuk ke direktori proyek:
+
+```bash
+git clone <url-repository>
+cd portal-TAT
+```
+
+2. Instal dependensi PHP dan JavaScript:
+
+```bash
+composer install
+npm install
+```
+
+3. Salin konfigurasi environment dan buat `APP_KEY`:
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+4. Sesuaikan kredensial database (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) pada `.env`, pastikan database MySQL sudah dibuat, lalu jalankan migrasi dan seeder:
+
+```bash
+php artisan migrate --seed
+```
+
+5. Build asset frontend dan jalankan server lokal:
+
+```bash
+npm run build
+php artisan serve
+```
+
+Untuk pengembangan dengan hot reload Vite, queue listener, dan log tail secara bersamaan:
+
+```bash
+composer dev
+```
+
+### Sinkronisasi Update dari Repository
+
+```bash
+git pull origin <branch>
+composer install
+npm install
+php artisan migrate
+npm run build
+```
+
+Jika terdapat perubahan lokal yang belum di-commit saat `git pull`:
+
+```bash
+git stash push -m "perubahan-sementara"
+git pull origin <branch>
+git stash pop
+```
+
+---
+
+## Konfigurasi Environment Utama
+
+| Variabel | Nilai Default / Contoh | Keterangan |
+|---|---|---|
+| `APP_ENV` | `local` / `production` | Mode environment aplikasi |
+| `APP_DEBUG` | `true` / `false` | Wajib `false` di production |
+| `APP_URL` | `http://localhost` | URL publik aplikasi (HTTPS di production) |
+| `APP_LOCALE` | `id` | Locale utama aplikasi dan format tanggal |
+| `APP_TIMEZONE` | `Asia/Jakarta` | Zona waktu aplikasi dan PHP |
+| `DB_CONNECTION` | `mysql` | Driver database |
+| `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | — | Koneksi database MySQL |
+| `SESSION_DRIVER` | `database` | Penyimpanan sesi pengguna |
+| `CACHE_STORE` | `database` | Penyimpanan cache aplikasi |
+| `QUEUE_CONNECTION` | `database` | Driver antrean |
+| `RUN_MIGRATIONS` | `true` | (Docker) Menjalankan `migrate --force` saat startup container |
+| `RUN_SEEDER` | `false` | (Docker) Menjalankan `db:seed --force` saat startup jika bernilai `true` |
+
+---
+
+## Seeder dan Data Uji Development
+
+`DatabaseSeeder` (`database/seeders/DatabaseSeeder.php`) mengisi:
+
+1. **1 akun BNNP** dan **18 akun BNNK** se-Jawa Timur.
+2. **Data master** melalui `NarcoticTypeSeeder` (5 jenis narkotika aktif) dan `UnitSeeder` (`BATANG`, `BOTOL`, `BUTIR`, `GRAM`, `ONS`).
+3. **Data register demo** melalui `TatRegisterSeeder` (5 Final, 5 Draft, dan 5 Arsip untuk setiap BNNK — total 270 berkas synthetic dengan NIK 16-digit prefix `35`).
+4. **Data uji riwayat NIK** melalui `DummyNikTatSeeder`.
+
+> Seluruh akun di bawah adalah fixture pengembangan lokal dengan password default `password`. Jangan gunakan password default pada lingkungan produksi.
+
+### Daftar Akun Fixture
+
+| Role | Unit Kerja | Email | Password |
+|---|---|---|---|
 | BNNP | BNNP Jawa Timur | `bnnp_jatim@bnn.go.id` | `password` |
 | BNNK | BNN Kota Malang | `bnnk_kota_malang@bnn.go.id` | `password` |
 | BNNK | BNN Kota Kediri | `bnnk_kota_kediri@bnn.go.id` | `password` |
@@ -37,141 +169,64 @@ Semua akun demo memakai password yang sama: `password`.
 | BNNK | BNN Kabupaten Tuban | `bnnk_kab_tuban@bnn.go.id` | `password` |
 | BNNK | BNN Kabupaten Banyuwangi | `bnnk_kab_banyuwangi@bnn.go.id` | `password` |
 
-> Akun di atas hanya fixture development lokal (lihat `database/seeders/DatabaseSeeder.php`), bukan kredensial production. Ganti password sebelum dipakai di server nyata.
+### Data Dummy NIK Terverifikasi (`DummyNikTatSeeder`)
 
-### Data Dummy NIK Terverifikasi untuk Uji Riwayat
+Untuk menjalankan seeder uji riwayat NIK secara terpisah:
 
-Untuk menguji fitur **Pencarian Riwayat NIK** (`/tat-registers/search`) atau pengujian asesmen berulang (residivis), telah disediakan seeder khusus `DummyNikTatSeeder`:
-
-```text
+```bash
 php artisan db:seed --class=DummyNikTatSeeder
 ```
 
-| NIK | Nama Klien | BNNK | Status / Kasus Uji |
+Data ini dapat diuji melalui `/register-tat/search`:
+
+| NIK | Nama Klien | BNNK | Skenario Uji |
 |---|---|---|---|
-| `3578011504920001` | Bambang Tri Atmojo | BNN Kota Surabaya & BNN Kab. Sidoarjo | **Uji Kasus Berulang (2x Asesmen)**: Terdaftar di 2 berkas berbeda dengan rekomendasi Rawat Inap (Rehab Baddoka & LRPPN BI Surabaya). |
-| `3578055208960003` | Dewi Anggraeni Putri | BNN Kota Surabaya | Klien Perempuan, BB Shabu 0.210 Gram, Rekomendasi Rawat Jalan. |
-| `3573021005990002` | Rizky Maulana Firmansyah | BNN Kota Malang | BB Ganja 1.450 Gram, Rekomendasi Rawat Jalan Klinik BNNK Malang. |
-| `3515082103880005` | Hendra Setiawan | BNN Kab. Sidoarjo | Kasus Dugaan Pengedar/Bandar (BB Shabu 4.85g + Ekstasi 5 butir), Rekomendasi **Tidak Rehab** (Lanjut Hukum). |
-| `3525041407950004` | Ahmad Fauzi Rahman | BNN Kab. Gresik | Rekomendasi **Rehab Lapas / Rutan** (Lapas Klas IIB Mojokerto). |
-| `3571012809930007` | Bayu Wicaksono | BNN Kota Kediri | Rekomendasi Rawat Inap LRKM Merpati Putih. |
-| `3504064511980002` | Siti Nurhaliza Rahayu | BNN Kab. Tulungagung | Klien Perempuan, Rekomendasi Rawat Jalan Klinik BNNK Tulungagung. |
-| `3576021801040001` | Dimas Arya Pratama | BNN Kota Mojokerto | Klien Usia Muda (22 th), BB Ganja 0.900g, Rawat Jalan. |
-| `3510010306900006` | Eko Prasetyo Utomo | BNN Kab. Banyuwangi | Rekomendasi Rawat Inap LRKM Sebaya Lancar. |
-| `3578022412940008` | Ferry Kurniawan | BNN Kota Surabaya | **Draft Belum Lengkap** (untuk uji alur melengkapi data dari pencarian NIK). |
+| `3578011504920001` | Bambang Tri Atmojo | BNN Kota Surabaya & BNN Kab. Sidoarjo | Kasus berulang (2 berkas berbeda), rekomendasi Rawat Inap |
+| `3578055208960003` | Dewi Anggraeni Putri | BNN Kota Surabaya | Perempuan, BB Shabu, rekomendasi Rawat Jalan |
+| `3573021005990002` | Rizky Maulana Firmansyah | BNN Kota Malang | BB Ganja, rekomendasi Rawat Jalan |
+| `3515082103880005` | Hendra Setiawan | BNN Kab. Sidoarjo | Multi BB (Shabu + Ekstasi), rekomendasi Tidak Rehab / Proses Hukum |
+| `3525041407950004` | Ahmad Fauzi Rahman | BNN Kab. Gresik | Rekomendasi Rehab di Lapas/Rutan |
+| `3571012809930007` | Bayu Wicaksono | BNN Kota Kediri | Rekomendasi Rawat Inap |
+| `3504064511980002` | Siti Nurhaliza Rahayu | BNN Kab. Tulungagung | Perempuan, rekomendasi Rawat Jalan |
+| `3576021801040001` | Dimas Arya Pratama | BNN Kota Mojokerto | Usia muda, rekomendasi Rawat Jalan |
+| `3510010306900006` | Eko Prasetyo Utomo | BNN Kab. Banyuwangi | Rekomendasi Rawat Inap |
+| `3578022412940008` | Ferry Kurniawan | BNN Kota Surabaya | Berkas berstatus Draft belum lengkap |
 
-Selain itu, seluruh data demo bawaan `TatRegisterSeeder` (90 berkas final dan 90 arsip) juga telah diisi NIK 16-digit standar Jawa Timur (`35xxxxxxxxxxxxxx`).
+### Alur Reset Seeder Lokal
 
-### Cara menjalankan lokal
+- Reset total skema dan data (khusus lokal, jangan jalankan di production):
 
-```text
-composer install
-npm install
-copy .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-npm run build
-php artisan serve
+```bash
+php artisan migrate:fresh --seed
 ```
 
-### Cara pull update terbaru dari repo
+- Mempertahankan riwayat migrasi dan menyegarkan data seed:
 
-```text
-cd C:\laragon\www\portal-TAT
-git pull origin main
-composer install
-npm install
+```bash
 php artisan migrate
-npm run build
+php artisan db:seed
 ```
 
-Kalau ada perubahan lokal yang belum di-commit dan `git pull` ditolak:
+---
 
-```text
-git stash push -m "sementara"
-git pull origin main
-git stash pop
-composer install
-npm install
-php artisan migrate
-npm run build
+## Pengujian
+
+Jalankan seluruh unit test dan feature test:
+
+```bash
+composer test
 ```
 
-## About Laravel
+Atau langsung melalui Artisan:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Runtime Requirements
-
-The project requires **PHP 8.3+ on a 64-bit runtime**.
-
-Required PHP extensions:
-
-`ctype`, `dom`, `fileinfo`, `filter`, `gd`, `iconv`, `libxml`, `mbstring`, `simplexml`, `xml`, `xmlreader`, `xmlwriter`, `zip`, and `zlib`.
-
-The application no longer directly uses `ZipArchive` or `DOMDocument` for spreadsheet handling, but PhpSpreadsheet and Dompdf still require the related PHP extensions.
-
-On Laragon or another local PHP environment, verify the runtime with:
-
-```text
-php -m
-composer check-platform-reqs
+```bash
+php artisan test
 ```
 
-## Local Development Seed Workflow
+Menjalankan grup pengujian tertentu:
 
-When changing database schema or development seed data:
+```bash
+php artisan test --filter=TatRegisterReportTest
+php artisan test --filter=DatabaseSeederTest
+```
 
-1. Run migrations.
-2. Reseed development data.
-3. Verify the Register, Draft, and Arsip counts and ownership.
-4. Run the automated tests.
-
-For a destructive local reset, use `php artisan migrate:fresh --seed`. If migration history must be preserved, use `php artisan migrate` followed by `php artisan db:seed`. Do not use `migrate:fresh` for production environments. Seeded accounts and the local `password` value are development fixtures only, not production credentials.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
