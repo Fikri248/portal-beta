@@ -39,6 +39,29 @@ Semua akun demo memakai password yang sama: `password`.
 
 > Akun di atas hanya fixture development lokal (lihat `database/seeders/DatabaseSeeder.php`), bukan kredensial production. Ganti password sebelum dipakai di server nyata.
 
+### Data Dummy NIK Terverifikasi untuk Uji Riwayat
+
+Untuk menguji fitur **Pencarian Riwayat NIK** (`/tat-registers/search`) atau pengujian asesmen berulang (residivis), telah disediakan seeder khusus `DummyNikTatSeeder`:
+
+```text
+php artisan db:seed --class=DummyNikTatSeeder
+```
+
+| NIK | Nama Klien | BNNK | Status / Kasus Uji |
+|---|---|---|---|
+| `3578011504920001` | Bambang Tri Atmojo | BNN Kota Surabaya & BNN Kab. Sidoarjo | **Uji Kasus Berulang (2x Asesmen)**: Terdaftar di 2 berkas berbeda dengan rekomendasi Rawat Inap (Rehab Baddoka & LRPPN BI Surabaya). |
+| `3578055208960003` | Dewi Anggraeni Putri | BNN Kota Surabaya | Klien Perempuan, BB Shabu 0.210 Gram, Rekomendasi Rawat Jalan. |
+| `3573021005990002` | Rizky Maulana Firmansyah | BNN Kota Malang | BB Ganja 1.450 Gram, Rekomendasi Rawat Jalan Klinik BNNK Malang. |
+| `3515082103880005` | Hendra Setiawan | BNN Kab. Sidoarjo | Kasus Dugaan Pengedar/Bandar (BB Shabu 4.85g + Ekstasi 5 butir), Rekomendasi **Tidak Rehab** (Lanjut Hukum). |
+| `3525041407950004` | Ahmad Fauzi Rahman | BNN Kab. Gresik | Rekomendasi **Rehab Lapas / Rutan** (Lapas Klas IIB Mojokerto). |
+| `3571012809930007` | Bayu Wicaksono | BNN Kota Kediri | Rekomendasi Rawat Inap LRKM Merpati Putih. |
+| `3504064511980002` | Siti Nurhaliza Rahayu | BNN Kab. Tulungagung | Klien Perempuan, Rekomendasi Rawat Jalan Klinik BNNK Tulungagung. |
+| `3576021801040001` | Dimas Arya Pratama | BNN Kota Mojokerto | Klien Usia Muda (22 th), BB Ganja 0.900g, Rawat Jalan. |
+| `3510010306900006` | Eko Prasetyo Utomo | BNN Kab. Banyuwangi | Rekomendasi Rawat Inap LRKM Sebaya Lancar. |
+| `3578022412940008` | Ferry Kurniawan | BNN Kota Surabaya | **Draft Belum Lengkap** (untuk uji alur melengkapi data dari pencarian NIK). |
+
+Selain itu, seluruh data demo bawaan `TatRegisterSeeder` (90 berkas final dan 90 arsip) juga telah diisi NIK 16-digit standar Jawa Timur (`35xxxxxxxxxxxxxx`).
+
 ### Cara menjalankan lokal
 
 ```text

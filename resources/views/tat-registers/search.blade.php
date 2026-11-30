@@ -28,7 +28,7 @@
 
 @if($searched)
     <div class="mt-6">
-        <x-card title="Hasil Pencarian" :description="$mode === 'nik' ? 'Kriteria NIK: '.request('nik') : 'Kriteria: '.request('nama').' · '.request('tanggal_lahir')">
+        <x-card title="Hasil Pencarian" :description="$mode === 'nik' ? 'Kriteria NIK: '.request('nik') : 'Kriteria: '.request('nama').', lahir '.request('tanggal_lahir')">
             @if($records?->count())
                 <p class="mb-4 text-sm text-slate-500">{{ $records->total() }} riwayat ditemukan dalam cakupan akses Anda.</p>
                 <x-table minWidth="1120px" :stickyFirst="true" :stickyLast="false" adaptive>
@@ -58,17 +58,17 @@
                     </x-slot:colgroup>
                     <x-slot:head>
                         <tr>
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">No Register</th>
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Nama</th>
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">NIK</th>
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Tanggal Lahir</th>
+                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">No Register</th>
+                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Nama</th>
+                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">NIK</th>
+                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Tanggal Lahir</th>
                             @if(auth()->user()->isBnnp())
-                                <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">BNNK</th>
+                                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">BNNK</th>
                             @endif
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Tgl Pelaksanaan</th>
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Rekomendasi</th>
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Status</th>
-                            <th class="table-head px-5 py-3 text-center font-semibold uppercase tracking-wide text-slate-500">Aksi</th>
+                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Tgl Pelaksanaan</th>
+                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Rekomendasi</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Status</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Aksi</th>
                         </tr>
                     </x-slot:head>
 
@@ -96,7 +96,7 @@
     </div>
 @else
     <div class="mt-6">
-        <x-empty-state title="Mulai pencarian" description="Masukkan kriteria untuk melihat riwayat Register TAT yang dapat Anda akses." />
+        <x-empty-state title="Belum ada pencarian" description="Isi NIK, atau nama dan tanggal lahir, lalu tekan Cari Riwayat." />
     </div>
 @endif
 

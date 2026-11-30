@@ -316,22 +316,15 @@ const initializeDashboardCharts = () => {
         return;
     }
 
-    const ink = '#0f172a';
-    const muted = '#64748b';
-    const grid = '#e2e8f0';
+    const colors = {
+        muted: '#64748b',
+        grid: '#e2e8f0',
+        border: '#ffffff',
+        tooltipBg: '#0f172a',
+        tooltipBody: '#e2e8f0',
+    };
 
     Chart.defaults.font.family = 'inherit';
-    Chart.defaults.color = muted;
-
-    const tooltipStyle = () => ({
-        backgroundColor: '#0f172a',
-        titleColor: '#ffffff',
-        bodyColor: '#e2e8f0',
-        padding: 12,
-        cornerRadius: 10,
-        displayColors: true,
-        boxPadding: 4,
-    });
 
     canvases.forEach((canvas) => {
         if (canvas.dataset.chartInitialized === 'true') {
@@ -352,7 +345,7 @@ const initializeDashboardCharts = () => {
                     borderRadius: payload.type === 'doughnut' ? 0 : 6,
                     borderSkipped: payload.type === 'doughnut' ? false : 'start',
                     borderWidth: payload.type === 'doughnut' ? 2 : 0,
-                    borderColor: payload.type === 'doughnut' ? '#ffffff' : dataset.borderColor,
+                    borderColor: payload.type === 'doughnut' ? colors.border : dataset.borderColor,
                     maxBarThickness: 26,
                     categoryPercentage: 0.62,
                     barPercentage: 0.9,
@@ -363,7 +356,14 @@ const initializeDashboardCharts = () => {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    tooltip: Object.assign(tooltipStyle(), {
+                    tooltip: {
+                        backgroundColor: colors.tooltipBg,
+                        titleColor: '#ffffff',
+                        bodyColor: colors.tooltipBody,
+                        padding: 12,
+                        cornerRadius: 10,
+                        displayColors: true,
+                        boxPadding: 4,
                         callbacks: {
                             label: (item) => {
                                 const value = Number(item.raw || 0).toLocaleString('id-ID');
@@ -372,11 +372,11 @@ const initializeDashboardCharts = () => {
                                     : ` ${item.label || ''}: ${value}`;
                             },
                         },
-                    }),
+                    },
                 },
                 scales: payload.type === 'doughnut' ? {} : {
-                    x: { grid: { display: false }, ticks: { color: muted, maxRotation: 30 } },
-                    y: { beginAtZero: true, grid: { color: grid }, ticks: { color: muted, precision: 0 } },
+                    x: { grid: { display: false }, ticks: { color: colors.muted, maxRotation: 30 } },
+                    y: { beginAtZero: true, grid: { color: colors.grid }, ticks: { color: colors.muted, precision: 0 } },
                 },
                 cutout: payload.type === 'doughnut' ? '62%' : undefined,
             },

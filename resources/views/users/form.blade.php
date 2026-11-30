@@ -47,7 +47,7 @@
                                 </div>
                                 <div class="flex justify-end gap-2">
                                     <button type="button" data-bnnk-cancel class="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Batal</button>
-                                    <button type="button" data-bnnk-submit class="inline-flex h-9 items-center rounded-lg bg-slate-900 px-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60">Tambah BNNK</button>
+                                    <button type="button" data-bnnk-submit class="inline-flex h-9 items-center rounded-lg px-3 text-sm font-semibold text-white transition hover:opacity-90" style="background-color: #0984E2; disabled:cursor-not-allowed disabled:opacity-60">Tambah BNNK</button>
                                 </div>
                             </div>
                         </div>
@@ -69,7 +69,7 @@
         </div>
     </x-card>
 
-    <x-card title="Status" description="User nonaktif tidak dapat login atau melanjutkan sesi aktif.">
+    <x-card title="Status" description="Akun nonaktif tidak dapat masuk dan sesi yang sedang berjalan akan diakhiri.">
         <div class="max-w-md">
             <x-form.select name="is_active" label="Status Akun" :options="['1' => 'Aktif', '0' => 'Nonaktif']" :value="$isEdit ? (int) $user->is_active : 1" required />
         </div>
@@ -77,6 +77,6 @@
 
     <div class="flex items-center justify-end gap-3">
         <a href="{{ route('users.index') }}" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Batal</a>
-        <x-button type="submit">{{ $isEdit ? 'Simpan Perubahan' : 'Simpan User' }}</x-button>
+        <x-button type="submit">{{ $isEdit ? 'Simpan Perubahan' : 'Simpan Akun' }}</x-button>
     </div>
 </form>

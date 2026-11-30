@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Profil — Portal TAT')
+@section('title', 'Profil Akun — Portal TAT')
 
 @section('content')
-<x-page-header title="Profil" description="Perbarui nama dan email akun Anda. Hak akses dikelola berdasarkan kewenangan sistem." />
+<x-page-header title="Profil Akun" description="Perbarui nama dan email akun Anda. Hak akses dikelola berdasarkan kewenangan sistem." />
 
 <div class="grid gap-6 xl:grid-cols-3">
     <div class="xl:col-span-2">
@@ -24,8 +24,8 @@
 
     <x-card title="Konteks Akun" description="Informasi ini mengikuti role dan unit kerja yang ditetapkan administrator.">
         <dl class="space-y-4">
-            <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">Role</dt><dd class="mt-1"><x-badge status="active" :label="$user->role->label()" /></dd></div>
-            <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-400">BNNK / Unit</dt><dd class="mt-1 text-sm font-medium text-slate-800">{{ $user->bnnk?->name ?? $user->role->label() }}</dd></div>
+            <div><dt class="text-xs font-semibold text-slate-500">Role</dt><dd class="mt-1"><x-badge status="active" :label="$user->role->label()" /></dd></div>
+            <div><dt class="text-xs font-semibold text-slate-500">BNNK / Unit</dt><dd class="mt-1 text-sm font-medium text-slate-800">{{ $user->bnnk?->name ?? $user->role->label() }}</dd></div>
         </dl>
     </x-card>
 </div>

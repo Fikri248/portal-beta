@@ -83,6 +83,13 @@ class TatRegisterSeeder extends Seeder
                 ? RecommendationExecution::TidakDilaksanakan
                 : RecommendationExecution::Dilaksanakan;
 
+            $dobYear = 1990 + ($i % 10);
+            $dobMonth = ($i % 12) + 1;
+            $dobDay = ($i % 27) + 1;
+            $isFemale = (($sequence + $i) % 2) === 1;
+            $nikDay = $isFemale ? ($dobDay + 40) : $dobDay;
+            $nik = sprintf('35%02d%02d%02d%02d%04d', ($bnnk->id % 30) + 1, $nikDay, $dobMonth, $dobYear % 100, $i);
+
             // Variasikan pola narkotika: tanpa BB, satu item, dan dua item.
             $narcotics = match ($i % 3) {
                 0 => [],
@@ -98,8 +105,9 @@ class TatRegisterSeeder extends Seeder
                 'no_bln' => $i,
                 'no_register' => sprintf('DEV/TAT/%s/%03d/2026', $code, $i),
                 'nama' => sprintf('Nama Demo %s Final %02d', $shortName, $i),
-                'tanggal_lahir' => sprintf('199%d-%02d-%02d', $i % 10, ($i % 12) + 1, ($i % 27) + 1),
-                'jenis_kelamin' => $genders[($sequence + $i) % 2],
+                'nik' => $nik,
+                'tanggal_lahir' => sprintf('%04d-%02d-%02d', $dobYear, $dobMonth, $dobDay),
+                'jenis_kelamin' => $isFemale ? Gender::P : Gender::L,
                 'usia' => 28 + (($sequence + $i) % 12),
                 'rekomendasi_tat' => $recommendation,
                 'pelaksanaan_rekomendasi' => $execution,
@@ -113,9 +121,9 @@ class TatRegisterSeeder extends Seeder
 
         $variants = [
             ['keterangan' => 'Draft demo tanpa NIK dan NO REGISTER.'],
-            ['nik' => sprintf('DUMMY-NIK-%02d-D1', $sequence), 'keterangan' => 'Draft demo tanpa rekomendasi.'],
+            ['nik' => sprintf('35%02d110196%04d', ($bnnk->id % 30) + 1, $sequence % 1000), 'keterangan' => 'Draft demo tanpa rekomendasi.'],
             ['keterangan' => 'Draft demo tanpa hasil asesmen.'],
-            ['tanggal_lahir' => '1997-04-12', 'jenis_kelamin' => Gender::P, 'keterangan' => 'Draft demo dengan identitas parsial.'],
+            ['tanggal_lahir' => '1997-04-12', 'jenis_kelamin' => Gender::P, 'nik' => sprintf('35%02d520497%04d', ($bnnk->id % 30) + 1, $sequence % 1000), 'keterangan' => 'Draft demo dengan identitas parsial.'],
             ['nik' => null, 'foto_klien' => null, 'keterangan' => 'Draft demo untuk alur pelengkapan data.'],
         ];
 
@@ -156,13 +164,21 @@ class TatRegisterSeeder extends Seeder
             $no = ($sequence * 100) + 50 + $i;
             $recommendation = $recommendations[($sequence + $i) % count($recommendations)];
 
+            $dobYear = 1990 + (($i + 3) % 10);
+            $dobMonth = (($i + 4) % 12) + 1;
+            $dobDay = (($i + 5) % 27) + 1;
+            $isFemale = $i % 2 === 0;
+            $nikDay = $isFemale ? ($dobDay + 40) : $dobDay;
+            $nik = sprintf('35%02d%02d%02d%02d%04d', ($bnnk->id % 30) + 1, $nikDay, $dobMonth, $dobYear % 100, 50 + $i);
+
             $this->createRecord($bnnk, [
                 'no' => $no,
                 'no_bln' => $noBln,
                 'no_register' => sprintf('DEV/TAT/%s/A%02d/2026', $code, $i),
                 'nama' => sprintf('Nama Demo %s Arsip %02d', $shortName, $i),
-                'tanggal_lahir' => sprintf('199%d-%02d-%02d', ($i + 3) % 10, (($i + 4) % 12) + 1, (($i + 5) % 27) + 1),
-                'jenis_kelamin' => $i % 2 === 0 ? Gender::P : Gender::L,
+                'nik' => $nik,
+                'tanggal_lahir' => sprintf('%04d-%02d-%02d', $dobYear, $dobMonth, $dobDay),
+                'jenis_kelamin' => $isFemale ? Gender::P : Gender::L,
                 'usia' => 30 + (($sequence + $i) % 10),
                 'rekomendasi_tat' => $recommendation,
                 'pelaksanaan_rekomendasi' => $recommendation === TatRecommendation::TidakRehab
