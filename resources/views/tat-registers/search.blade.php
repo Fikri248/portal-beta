@@ -35,15 +35,15 @@
                     <x-slot:colgroup>
                         <colgroup>
                             @if(auth()->user()->isBnnp())
-                                <col style="width: 14%">
                                 <col style="width: 13%">
-                                <col style="width: 13%">
+                                <col style="width: 12%">
+                                <col style="width: 12%">
                                 <col style="width: 11%">
                                 <col style="width: 11%">
                                 <col style="width: 11%">
                                 <col style="width: 10%">
                                 <col style="width: 9%">
-                                <col style="width: 8%">
+                                <col style="width: 11%">
                             @else
                                 <col style="width: 15%">
                                 <col style="width: 14%">
@@ -58,15 +58,15 @@
                     </x-slot:colgroup>
                     <x-slot:head>
                         <tr>
-                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">No Register</th>
-                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Nama</th>
-                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">NIK</th>
-                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Tanggal Lahir</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">No Register</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Nama</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">NIK</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Tanggal Lahir</th>
                             @if(auth()->user()->isBnnp())
-                                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">BNNK</th>
+                                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">BNNK</th>
                             @endif
-                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Tgl Pelaksanaan</th>
-                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Rekomendasi</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Tgl Pelaksanaan</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Rekomendasi</th>
                             <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Status</th>
                             <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Aksi</th>
                         </tr>

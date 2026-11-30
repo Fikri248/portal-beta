@@ -95,17 +95,17 @@
                 </x-slot:colgroup>
                 <x-slot:head>
                     <tr>
-                        <th class="table-head whitespace-nowrap px-5 py-3 text-left font-semibold text-slate-600">No. BLN</th>
-                        <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">No Register</th>
-                        <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Nama</th>
+                        <th class="table-head whitespace-nowrap px-5 py-3 text-center font-semibold text-slate-600">No. BLN</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">No Register</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Nama</th>
                         @if(auth()->user()->isBnnp())
-                            <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">BNNK</th>
+                            <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">BNNK</th>
                         @endif
-                        <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Tgl Pelaksanaan</th>
-                        <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Jenis Narkotika</th>
-                        <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Rekomendasi</th>
-                        <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Pelaksanaan</th>
-                        <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Hasil Rekom TAT</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Tgl Pelaksanaan</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Jenis Narkotika</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Rekomendasi</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Pelaksanaan</th>
+                        <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Hasil Rekom TAT</th>
                     </tr>
                 </x-slot:head>
                 @foreach($records as $record)

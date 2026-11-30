@@ -51,15 +51,15 @@
                 <col style="width: 20%">
                 <col style="width: 26%">
                 <col style="width: 20%">
-                <col style="width: 18%">
                 <col style="width: 16%">
+                <col style="width: 18%">
             </colgroup>
         </x-slot:colgroup>
         <x-slot:head>
             <tr style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-                <th class="table-head px-5 py-3 text-left text-xs font-semibold text-slate-600">No Register</th>
-                <th class="table-head px-5 py-3 text-left text-xs font-semibold text-slate-600">Nama & NIK Klien</th>
-                <th class="table-head px-5 py-3 text-left text-xs font-semibold text-slate-600">Satuan Kerja BNNK</th>
+                <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">No Register</th>
+                <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Nama & NIK Klien</th>
+                <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Satuan Kerja BNNK</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Waktu Diarsipkan</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Tindakan</th>
             </tr>

@@ -41,13 +41,13 @@
         </x-slot:colgroup>
         <x-slot:head>
             <tr>
-                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Waktu</th>
-                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Pengguna</th>
-                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Role</th>
-                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">BNNK</th>
-                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Aktivitas</th>
-                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Entitas</th>
-                <th class="table-head px-5 py-3 text-left font-semibold text-slate-600">Referensi</th>
+                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Waktu</th>
+                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Pengguna</th>
+                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Role</th>
+                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">BNNK</th>
+                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Aktivitas</th>
+                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Entitas</th>
+                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Referensi</th>
                 <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Detail</th>
             </tr>
         </x-slot:head>

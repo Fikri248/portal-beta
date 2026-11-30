@@ -109,7 +109,6 @@
     <h2 class="text-lg font-semibold text-slate-900">Statistik hasil asesmen</h2>
     <p class="mt-1 text-sm text-slate-500">Dihitung dari register aktif (Final dan Draft). Register yang diarsipkan hanya muncul di grafik status.</p>
 </div>
-</div>
 
 {{-- Charts Section --}}
 <div class="grid grid-cols-1 gap-6 xl:grid-cols-2 mb-6">

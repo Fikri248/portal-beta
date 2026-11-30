@@ -57,18 +57,18 @@
         <x-slot:colgroup>
             <colgroup>
                 <col style="width: 18%">
-                <col style="width: 22%">
+                <col style="width: 21%">
                 <col style="width: 18%">
-                <col style="width: 14%">
+                <col style="width: 13%">
                 <col style="width: 12%">
-                <col style="width: 16%">
+                <col style="width: 18%">
             </colgroup>
         </x-slot:colgroup>
         <x-slot:head>
             <tr style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-                <th class="table-head px-5 py-3 text-left text-xs font-semibold text-slate-600">No Register</th>
-                <th class="table-head px-5 py-3 text-left text-xs font-semibold text-slate-600">Nama & NIK Klien</th>
-                <th class="table-head px-5 py-3 text-left text-xs font-semibold text-slate-600">Satuan Kerja BNNK</th>
+                <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">No Register</th>
+                <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Nama & NIK Klien</th>
+                <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Satuan Kerja BNNK</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Tgl Pelaksanaan</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Status</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Tindakan</th>
