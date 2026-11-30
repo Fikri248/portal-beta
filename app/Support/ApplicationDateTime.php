@@ -13,9 +13,9 @@ final class ApplicationDateTime
             return '—';
         }
 
-        $date = Carbon::instance($value)->setTimezone(config('app.timezone'));
+        $date = Carbon::instance($value)->setTimezone(config('app.timezone'))->locale('id');
 
-        return $date->format($format).($includeTimezone ? ' '.$date->format('T') : '');
+        return $date->translatedFormat($format).($includeTimezone ? ' '.$date->format('T') : '');
     }
 
     public static function iso8601(?DateTimeInterface $value): ?string

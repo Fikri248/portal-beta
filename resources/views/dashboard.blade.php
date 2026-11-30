@@ -6,7 +6,7 @@
     $unitName = $user->bnnk?->name ?? 'BNNP Jawa Timur';
 @endphp
 
-{{-- Kop halaman: identitas unit kerja dan tindakan utama --}}
+{{-- Kop halaman: identitas unit kerja --}}
 <div class="mb-6 overflow-hidden rounded-xl"
      style="background-color: #0c1a30; border-bottom: 4px solid #fccf00; border-radius: 0.75rem; color: #ffffff;">
     <div class="flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between">
@@ -26,19 +26,6 @@
                         : 'Pencatatan dan pelaporan register TAT unit kerja Anda.' }}
                 </p>
             </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-            <a href="{{ route('tat-registers.create') }}"
-               class="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition hover:opacity-90"
-               style="background-color: #fccf00; color: #0c1a30; border-radius: 0.5rem; text-decoration: none;">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5v14"/></svg>
-                Registrasi Baru
-            </a>
-            <a href="{{ route('reports.tat.index') }}"
-               class="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold text-white transition hover:bg-white/10"
-               style="border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 0.5rem; text-decoration: none;">
-                Lihat Laporan
-            </a>
         </div>
     </div>
 </div>
@@ -61,14 +48,14 @@
         @endphp
         @foreach($cells as $cell)
             <div class="kpi-cell">
-                <dt class="flex items-center gap-2 text-sm font-medium text-slate-600">
+                <dt class="flex items-center justify-center gap-2 text-center text-sm font-medium text-slate-600">
                     <span class="inline-block h-2.5 w-2.5 rounded-sm" style="background-color: {{ $cell['tick'] }}; width: 10px; height: 10px; border-radius: 2px;"></span>
                     {{ $cell['label'] }}
                 </dt>
-                <dd class="mt-2 text-3xl font-bold text-slate-900" style="font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1;">
+                <dd class="mt-2 text-center text-3xl font-bold text-slate-900" style="font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1;">
                     {{ number_format($cell['value'], 0, ',', '.') }}
                 </dd>
-                <dd class="mt-2 text-sm text-slate-500" style="line-height: 1.45;">
+                <dd class="mt-2 text-center text-sm text-slate-500" style="line-height: 1.45;">
                     @if($cell['href'])
                         <a href="{{ $cell['href'] }}" class="hover:text-slate-800 hover:underline" style="text-decoration: none; color: inherit;">{{ $cell['note'] }}</a>
                     @else

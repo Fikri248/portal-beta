@@ -29,14 +29,13 @@
     <x-table minWidth="1120px" :stickyFirst="true" :stickyLast="false" adaptive>
         <x-slot:colgroup>
             <colgroup>
-                <col style="width: 13%">
-                <col style="width: 18%">
-                <col style="width: 8%">
-                <col style="width: 13%">
-                <col style="width: 14%">
-                <col style="width: 11%">
-                <col style="width: 8%">
                 <col style="width: 15%">
+                <col style="width: 22%">
+                <col style="width: 9%">
+                <col style="width: 15%">
+                <col style="width: 16%">
+                <col style="width: 12%">
+                <col style="width: 11%">
             </colgroup>
         </x-slot:colgroup>
         <x-slot:head>
@@ -47,7 +46,6 @@
                 <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">BNNK</th>
                 <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Aktivitas</th>
                 <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Entitas</th>
-                <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Referensi</th>
                 <th class="table-head px-5 py-3 text-center font-semibold text-slate-600">Detail</th>
             </tr>
         </x-slot:head>
@@ -65,12 +63,16 @@
                 <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $log->bnnk?->name ?? '—' }}</td>
                 <td class="table-cell px-5 py-4 font-semibold text-slate-800">{{ $log->actionLabel() }}</td>
                 <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ match($log->entity_type) { 'TatRegister' => 'Register TAT', 'User' => 'Akun Pengguna', default => $log->entity_type ?? '—' } }}</td>
-                <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $log->entity_id ?? '—' }}</td>
                 <td class="table-cell px-5 py-4 text-center"><x-table.action :href="route('audit-logs.show', $log)">Detail</x-table.action></td>
             </tr>
         @endforeach
     </x-table>
-    <div class="mt-5 flex flex-wrap items-center justify-between gap-3"><x-pagination-per-page :value="$perPage ?? 25" />{{ $logs->links() }}</div>
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <x-pagination-per-page :value="$perPage ?? 25" />
+        <div class="table-pagination-links ml-auto flex max-w-full items-center justify-end">
+            {{ $logs->links() }}
+        </div>
+    </div>
 @else
     <x-empty-state title="Belum ada aktivitas tercatat" description="Coba ubah atau reset filter untuk melihat aktivitas lainnya." />
 @endif

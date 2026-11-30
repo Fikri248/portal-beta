@@ -4,7 +4,7 @@
 
 {{-- Header Halaman --}}
 <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-    <div>
+    <div class="min-w-0 flex-1">
         <p class="text-xs font-medium text-slate-500">
             {{ auth()->user()->bnnk?->name ?? 'BNNP Jawa Timur' }}
         </p>
@@ -15,15 +15,15 @@
             {{ $pageDescription ?? 'Daftar berkas Tim Asesmen Terpadu berstatus Final dan telah sah dilaporkan.' }}
         </p>
     </div>
-    <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+    <div class="flex shrink-0 flex-wrap items-center justify-end gap-2.5 self-end sm:ml-auto sm:self-auto sm:flex-nowrap">
         <a href="{{ route('tat-registers.search') }}"
-           class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50"
+           class="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50"
            style="border: 1px solid #cbd5e1; border-radius: 0.5rem; text-decoration: none;">
             <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m16 16 4.5 4.5"/></svg>
             Cari NIK
         </a>
         <a href="{{ route('tat-registers.create') }}"
-           class="inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold text-white shadow-xs transition hover:opacity-90"
+           class="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white shadow-xs transition hover:opacity-90"
            style="background-color: #0984E2; border-radius: 0.5rem; text-decoration: none;">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5v14"/></svg>
             Registrasi Baru
@@ -69,7 +69,7 @@
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">No Register</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Nama & NIK Klien</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Satuan Kerja BNNK</th>
-                <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Tgl Pelaksanaan</th>
+                <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Tanggal Pelaksanaan</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Status</th>
                 <th class="table-head px-5 py-3 text-center text-xs font-semibold text-slate-600">Tindakan</th>
             </tr>
@@ -91,7 +91,7 @@
                     <span class="font-medium">{{ $record->bnnk->name }}</span>
                 </td>
                 <td class="table-cell whitespace-nowrap px-5 py-4 text-center text-sm text-slate-600">
-                    {{ $record->tanggal_pelaksanaan?->format('d M Y') ?? '—' }}
+                    {{ $record->tanggal_pelaksanaan?->translatedFormat('d M Y') ?? '—' }}
                 </td>
                 <td class="table-cell px-5 py-4 text-center">
                     <x-badge :status="$record->status->value" :label="$record->status?->label() ?? '—'" />
@@ -108,7 +108,9 @@
 
     <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
         <x-pagination-per-page :value="$perPage ?? 25" />
-        {{ $records->links() }}
+        <div class="table-pagination-links ml-auto flex max-w-full items-center justify-end">
+            {{ $records->links() }}
+        </div>
     </div>
 @else
     <x-empty-state title="Belum Ada Register TAT" description="Belum ada data berkas yang tercatat pada kategori ini.">

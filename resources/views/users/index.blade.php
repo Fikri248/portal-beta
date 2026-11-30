@@ -5,7 +5,7 @@
 @section('content')
 <x-page-header title="Kelola Akun Pengguna" description="Kelola akun, peran, unit kerja, dan status akses pengguna Portal TAT.">
     <x-slot:actions>
-        <a href="{{ route('users.create') }}" class="inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-semibold text-white hover:opacity-90 transition" style="background-color: #0984E2; border-radius: 0.5rem; text-decoration: none;">Tambah Pengguna</a>
+        <a href="{{ route('users.create') }}" class="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white hover:opacity-90 transition" style="background-color: #0984E2; border-radius: 0.5rem; text-decoration: none;">Tambah Pengguna</a>
     </x-slot:actions>
 </x-page-header>
 
@@ -59,7 +59,12 @@
             @endforeach
         </x-table>
 
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-3"><x-pagination-per-page :value="$perPage ?? 25" />{{ $users->links() }}</div>
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <x-pagination-per-page :value="$perPage ?? 25" />
+            <div class="table-pagination-links ml-auto flex max-w-full items-center justify-end">
+                {{ $users->links() }}
+            </div>
+        </div>
     @else
         <x-empty-state title="Belum ada akun pengguna" description="Tambahkan akun agar petugas BNNK dapat masuk ke Portal TAT.">
             <x-slot:action><a href="{{ route('users.create') }}" class="inline-flex h-10 items-center rounded-lg px-4 text-sm font-semibold text-white hover:opacity-90" style="background-color: #0984E2;">Tambah Pengguna</a></x-slot:action>

@@ -4,7 +4,7 @@
 
 {{-- Header Halaman --}}
 <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-    <div>
+    <div class="min-w-0 flex-1">
         <p class="text-xs font-medium text-slate-500">
             {{ auth()->user()->bnnk?->name ?? 'BNNP Jawa Timur' }}
         </p>
@@ -15,9 +15,9 @@
             Data yang telah diarsipkan tetap tersimpan aman di pangkalan data dan dapat dipulihkan sewaktu-waktu sesuai kewenangan.
         </p>
     </div>
-    <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+    <div class="flex shrink-0 flex-wrap items-center justify-end gap-2.5 self-end sm:ml-auto sm:self-auto sm:flex-nowrap">
         <a href="{{ route('tat-registers.index') }}"
-           class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50"
+           class="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50"
            style="border: 1px solid #cbd5e1; border-radius: 0.5rem; text-decoration: none;">
             Kembali ke Register Aktif
         </a>
@@ -96,7 +96,9 @@
 
     <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
         <x-pagination-per-page :value="$perPage ?? 25" />
-        {{ $records->links() }}
+        <div class="table-pagination-links ml-auto flex max-w-full items-center justify-end">
+            {{ $records->links() }}
+        </div>
     </div>
 @else
     <x-empty-state title="Arsip Data Masih Kosong" description="Belum ada berkas Register TAT yang diarsipkan di pangkalan data." />

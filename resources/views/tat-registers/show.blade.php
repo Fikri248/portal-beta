@@ -5,9 +5,9 @@
 @section('content')
 <x-page-header title="Detail Register TAT" description="Informasi lengkap Register TAT dan data narkotika terkait.">
     <x-slot:actions>
-        <div class="flex flex-wrap gap-2">
-            <a href="{{ route('tat-registers.index') }}" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kembali</a>
-            <a href="{{ route('tat-registers.edit', $tatRegister) }}" class="inline-flex h-10 items-center rounded-lg px-4 text-sm font-semibold text-white hover:opacity-90 transition" style="background-color: #0984E2; border-radius: 0.5rem; text-decoration: none;">Edit</a>
+        <div class="flex flex-wrap items-center justify-end gap-2 sm:flex-nowrap">
+            <a href="{{ route('tat-registers.index') }}" class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kembali</a>
+            <a href="{{ route('tat-registers.edit', $tatRegister) }}" class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white hover:opacity-90 transition" style="background-color: #0984E2; border-radius: 0.5rem; text-decoration: none;">Edit</a>
             <form method="POST" action="{{ route('tat-registers.destroy', $tatRegister) }}" class="inline">
                 @csrf
                 @method('DELETE')
@@ -30,7 +30,7 @@
             @foreach(['no' => 'NO', 'no_bln' => 'NO/BLN', 'asal_pengajuan' => 'Asal Pengajuan', 'tanggal_surat' => 'Tanggal Surat', 'tanggal_berkas_diterima' => 'Tanggal Berkas Diterima', 'tanggal_pelaksanaan' => 'Tanggal Pelaksanaan', 'no_surat_pengajuan' => 'No Surat Pengajuan', 'no_lkn_lp_li' => 'No LKN/LP/LI', 'tanggal_penangkapan' => 'Tanggal Penangkapan'] as $field => $label)
                 <div>
                     <dt class="text-xs font-semibold text-slate-500">{{ $label }}</dt>
-                    <dd class="mt-1 text-sm text-slate-800">{{ str_contains($field, 'tanggal') ? ($tatRegister->$field?->format('d M Y') ?? '—') : ($tatRegister->$field ?? '—') }}</dd>
+                    <dd class="mt-1 text-sm text-slate-800">{{ str_contains($field, 'tanggal') ? ($tatRegister->$field?->translatedFormat('d M Y') ?? '—') : ($tatRegister->$field ?? '—') }}</dd>
                 </div>
             @endforeach
             <div class="sm:col-span-2">
@@ -45,7 +45,7 @@
             @foreach(['nama' => 'Nama', 'tempat_lahir' => 'Tempat Lahir', 'tanggal_lahir' => 'Tanggal Lahir', 'jenis_kelamin' => 'Jenis Kelamin', 'usia' => 'Usia', 'pendidikan' => 'Pendidikan', 'pekerjaan' => 'Pekerjaan', 'no_handphone' => 'No Handphone', 'nik' => 'NIK'] as $field => $label)
                 <div>
                     <dt class="text-xs font-semibold text-slate-500">{{ $label }}</dt>
-                    <dd class="mt-1 text-sm text-slate-800">{{ $field === 'tanggal_lahir' ? ($tatRegister->$field?->format('d M Y') ?? '—') : ($field === 'jenis_kelamin' ? ($tatRegister->$field?->label() ?? '—') : ($tatRegister->$field ?? '—')) }}</dd>
+                    <dd class="mt-1 text-sm text-slate-800">{{ $field === 'tanggal_lahir' ? ($tatRegister->$field?->translatedFormat('d M Y') ?? '—') : ($field === 'jenis_kelamin' ? ($tatRegister->$field?->label() ?? '—') : ($tatRegister->$field ?? '—')) }}</dd>
                 </div>
             @endforeach
             <div class="sm:col-span-2">
