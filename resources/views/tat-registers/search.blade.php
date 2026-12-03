@@ -2,9 +2,9 @@
 @section('title','Pencarian Riwayat TAT — Portal TAT')
 @section('content')
 @php($selectedMode=old('mode', request('mode', 'nik')))
-<x-page-header title="Pencarian Riwayat TAT" description="Cari riwayat Register TAT berdasarkan NIK atau Nama dan Tanggal Lahir." />
+<x-page-header title="Pencarian Riwayat TAT" description="Telusuri riwayat asesmen dan rekomendasi klien dalam Register TAT." />
 
-<x-card title="Kriteria Pencarian" description="Pilih satu metode pencarian. Hasil hanya menampilkan data yang dapat Anda akses.">
+<x-card title="Kriteria Pencarian Riwayat TAT" description="Pilih metode pencarian dan lengkapi identitas klien. Hasil hanya menampilkan riwayat TAT yang dapat Anda akses.">
     <form method="GET" action="{{ route('tat-registers.search') }}" class="space-y-5">
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
             <x-form.select name="mode" label="Metode Pencarian" :options="['nik'=>'NIK','name_dob'=>'Nama + Tanggal Lahir']" :value="$selectedMode" required />
@@ -21,14 +21,14 @@
         </div>
         <div class="flex flex-wrap items-center justify-end gap-3">
             <a href="{{ route('tat-registers.search') }}" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
-            <x-button type="submit">Cari Riwayat</x-button>
+            <x-button type="submit">Cari Riwayat TAT</x-button>
         </div>
     </form>
 </x-card>
 
 @if($searched)
     <div class="mt-6">
-        <x-card title="Hasil Pencarian" :description="$mode === 'nik' ? 'Kriteria NIK: '.request('nik') : 'Kriteria: '.request('nama').', lahir '.request('tanggal_lahir')">
+        <x-card title="Hasil Pencarian Riwayat TAT" :description="$mode === 'nik' ? 'Kriteria NIK: '.request('nik') : 'Kriteria: '.request('nama').', lahir '.request('tanggal_lahir')">
             @if($records?->count())
                 <p class="mb-4 text-sm text-slate-500">{{ $records->total() }} riwayat ditemukan dalam cakupan akses Anda.</p>
                 <x-table minWidth="1120px" :stickyFirst="true" :stickyLast="false" adaptive>
@@ -101,7 +101,7 @@
     </div>
 @else
     <div class="mt-6">
-        <x-empty-state title="Belum ada pencarian" description="Isi NIK, atau nama dan tanggal lahir, lalu tekan Cari Riwayat." />
+        <x-empty-state title="Mulai Pencarian Riwayat TAT" description="Pilih metode pencarian, lengkapi identitas klien, lalu tekan Cari Riwayat TAT." />
     </div>
 @endif
 
