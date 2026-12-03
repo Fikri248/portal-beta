@@ -20,7 +20,7 @@
            class="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50"
            style="border: 1px solid #cbd5e1; border-radius: 0.5rem; text-decoration: none;">
             <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m16 16 4.5 4.5"/></svg>
-            Cari NIK
+            Cari Riwayat TAT
         </a>
         <a href="{{ route('tat-registers.create') }}"
            class="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white shadow-xs transition hover:opacity-90"

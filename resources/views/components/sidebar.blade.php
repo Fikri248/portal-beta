@@ -36,7 +36,7 @@
                 </x-sidebar-link>
                 <x-sidebar-link :href="route('tat-registers.search')" :active="request()->routeIs('tat-registers.search')">
                     <x-slot:icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m16 16 4.5 4.5"/></svg></x-slot:icon>
-                    Pencarian Riwayat NIK
+                    Pencarian Riwayat TAT
                 </x-sidebar-link>
                 <x-sidebar-link :href="route('reports.tat.index')" :active="request()->routeIs('reports.tat.*')">
                     <x-slot:icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8V3"/></svg></x-slot:icon>
