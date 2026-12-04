@@ -1,5 +1,6 @@
 import './bootstrap';
 import './register-wizard';
+import './flash-alerts';
 import axios from 'axios';
 import Chart from 'chart.js/auto';
 

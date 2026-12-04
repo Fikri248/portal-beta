@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title','Pencarian Riwayat TAT — Portal TAT')
+@section('title','Pencarian Riwayat TAT | Portal TAT')
 @section('content')
 @php($selectedMode=old('mode', request('mode', 'nik')))
 <x-page-header title="Pencarian Riwayat TAT" description="Telusuri riwayat asesmen dan rekomendasi klien dalam Register TAT." />
@@ -74,16 +74,16 @@
 
                     @foreach($records as $record)
                         <tr class="align-top hover:bg-slate-50">
-                            <td class="table-cell whitespace-nowrap px-5 py-4 font-medium text-slate-800">{{ $record->no_register ?? '—' }}</td>
-                            <td class="table-cell px-5 py-4 text-slate-700">{{ $record->nama ?? '—' }}</td>
-                            <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->nik ?? '—' }}</td>
-                            <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->tanggal_lahir?->translatedFormat('d M Y') ?? '—' }}</td>
+                            <td class="table-cell whitespace-nowrap px-5 py-4 font-medium text-slate-800">{{ $record->no_register ?? 'Belum diisi' }}</td>
+                            <td class="table-cell px-5 py-4 text-slate-700">{{ $record->nama ?? 'Belum diisi' }}</td>
+                            <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->nik ?? 'Belum diisi' }}</td>
+                            <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->tanggal_lahir?->translatedFormat('d M Y') ?? 'Belum diisi' }}</td>
                             @if(auth()->user()->isBnnp())
                                 <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->bnnk->name }}</td>
                             @endif
-                            <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->tanggal_pelaksanaan?->translatedFormat('d M Y') ?? '—' }}</td>
-                            <td class="table-cell px-5 py-4 text-slate-600">{{ $record->rekomendasi_tat?->label() ?? '—' }}</td>
-                            <td class="table-cell px-5 py-4 text-center"><x-badge :status="$record->status->value" :label="$record->status?->label() ?? '—'" /></td>
+                            <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->tanggal_pelaksanaan?->translatedFormat('d M Y') ?? 'Belum diisi' }}</td>
+                            <td class="table-cell px-5 py-4 text-slate-600">{{ $record->rekomendasi_tat?->label() ?? 'Belum diisi' }}</td>
+                            <td class="table-cell px-5 py-4 text-center"><x-badge :status="$record->status->value" :label="$record->status?->label() ?? 'Belum diisi'" /></td>
                             <td class="table-cell whitespace-nowrap px-5 py-4 text-center"><x-table.action :href="route('tat-registers.show', $record)">Detail</x-table.action></td>
                         </tr>
                     @endforeach

@@ -47,6 +47,30 @@ class TatRegisterReportController extends Controller
         ]);
     }
 
+    public function preview(TatRegisterReportRequest $request, string $format): Response
+    {
+        $filters = $request->filters();
+        $records = $this->exportRecords($request, $filters);
+        $metadata = $this->metadata($request, $filters);
+
+        return response()->view('reports.tat.preview', [
+            'format' => $format,
+            'filters' => $filters,
+            'metadata' => $metadata,
+            'total' => $records->count(),
+            'headers' => $format === 'excel' ? $this->excelExportService->headers() : [],
+            'rows' => $format === 'excel' ? $records->values()->map(
+                fn ($record, int $index): array => $this->excelExportService->row($record, $index + 1)
+            ) : collect(),
+            'pdfHtml' => $format === 'pdf' ? view('reports.tat.pdf', [
+                'records' => $records,
+                'metadata' => $metadata,
+                'showBnnk' => $metadata['show_bnnk'],
+                'preview' => true,
+            ])->render() : null,
+        ])->header('Cache-Control', 'no-store, private');
+    }
+
     public function exportExcel(TatRegisterReportRequest $request): Response
     {
         $filters = $request->filters();
@@ -121,7 +145,7 @@ class TatRegisterReportController extends Controller
             'recommendation' => $this->enumLabel(TatRecommendation::class, $filters['recommendation'] ?? null),
             'execution' => $this->enumLabel(RecommendationExecution::class, $filters['execution'] ?? null),
             'narcotic_type' => filled($filters['narcotic_type_id'] ?? null) ? NarcoticType::find($filters['narcotic_type_id'])?->name : 'Semua jenis narkotika',
-            'search' => $filters['search'] ?? '—',
+            'search' => $filters['search'] ?? 'Belum diisi',
             'generated_at' => ApplicationDateTime::format(now()),
             'show_bnnk' => $user->isBnnp(),
         ];

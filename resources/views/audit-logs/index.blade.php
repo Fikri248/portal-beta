@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Log Audit — Portal TAT')
+@section('title', 'Log Audit | Portal TAT')
 
 @section('content')
 <x-page-header title="Log Audit" description="Riwayat aktivitas penting pengguna dan perubahan data Portal TAT." />
@@ -9,7 +9,7 @@
     <form method="GET" action="{{ route('audit-logs.index') }}" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <x-form.input name="date_from" label="Dari tanggal" type="date" :value="$filters['date_from']" />
         <x-form.input name="date_to" label="Sampai tanggal" type="date" :value="$filters['date_to']" />
-        <x-form.select name="user_id" label="Pengguna" :options="$users->mapWithKeys(fn ($user) => [$user->id => $user->name.' — '.$user->email])->all()" :value="$filters['user_id']" placeholder="Semua pengguna" help="Pilih satu akun untuk melihat seluruh aktivitasnya." />
+        <x-form.select name="user_id" label="Pengguna" :options="$users->mapWithKeys(fn ($user) => [$user->id => $user->name.' | '.$user->email])->all()" :value="$filters['user_id']" placeholder="Semua pengguna" help="Pilih satu akun untuk melihat seluruh aktivitasnya." />
         <x-form.select name="action" label="Aktivitas" :options="$actions" :value="$filters['action']" placeholder="Semua aktivitas" help="Jenis kejadian, misalnya masuk, tambah, atau ubah data." />
         <x-form.select name="bnnk_id" label="BNNK" :options="$bnnks->pluck('name', 'id')->all()" :value="$filters['bnnk_id']" placeholder="Semua BNNK" help="Unit kerja tempat aktivitas tercatat, siapa pun pelakunya." />
         <x-form.select name="entity_type" label="Entitas" :options="$entityTypes" :value="$filters['entity_type']" placeholder="Semua entitas" help="Data yang terdampak: Register TAT atau akun pengguna." />
@@ -59,10 +59,10 @@
                     <div class="font-semibold text-slate-800">{{ $log->user?->name ?? 'Sistem' }}</div>
                     @if($log->user)<div class="table-sub mt-1 text-slate-400">{{ $log->user->email }}</div>@endif
                 </td>
-                <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $log->user?->role?->label() ?? '—' }}</td>
-                <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $log->bnnk?->name ?? '—' }}</td>
+                <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $log->user?->role?->label() ?? 'Belum diisi' }}</td>
+                <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $log->bnnk?->name ?? 'Belum diisi' }}</td>
                 <td class="table-cell px-5 py-4 font-semibold text-slate-800">{{ $log->actionLabel() }}</td>
-                <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ match($log->entity_type) { 'TatRegister' => 'Register TAT', 'User' => 'Akun Pengguna', default => $log->entity_type ?? '—' } }}</td>
+                <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ match($log->entity_type) { 'TatRegister' => 'Register TAT', 'User' => 'Akun Pengguna', default => $log->entity_type ?? 'Belum diisi' } }}</td>
                 <td class="table-cell px-5 py-4 text-center"><x-table.action :href="route('audit-logs.show', $log)">Detail</x-table.action></td>
             </tr>
         @endforeach

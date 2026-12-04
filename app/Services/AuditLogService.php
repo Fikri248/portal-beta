@@ -249,7 +249,7 @@ class AuditLogService
         return match ($entityType) {
             'TatRegister' => 'Register TAT',
             'User' => 'User',
-            default => $entityType ?: '—',
+            default => $entityType ?: 'Belum diisi',
         };
     }
 
@@ -261,7 +261,7 @@ class AuditLogService
     public function displayValue(string $field, mixed $value): string
     {
         if ($value === null || $value === '') {
-            return '—';
+            return 'Belum diisi';
         }
 
         if ($field === 'bnnk_id' || $field === 'target_bnnk_id') {
@@ -303,7 +303,7 @@ class AuditLogService
                 }
 
                 return $this->displayValue($field.'.'.$key, $item);
-            })->implode('; ');
+            })->implode(', ');
         }
 
         if (str_contains($field, 'tanggal') && is_string($value)) {

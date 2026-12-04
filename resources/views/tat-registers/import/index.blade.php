@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Import Excel — Portal TAT')
+@section('title', 'Import Excel | Portal TAT')
 
 @section('content')
 <x-page-header title="Import Excel" description="Unggah file Excel, sistem memeriksa seluruh baris, lalu Anda meninjau hasilnya sebelum data disimpan." />

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Dashboard — Portal TAT BNNP Jawa Timur')
+@section('title', 'Dashboard | Portal TAT BNNP Jawa Timur')
 @section('content')
 @php
     $kpi = $charts['kpi'];

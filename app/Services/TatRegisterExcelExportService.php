@@ -29,7 +29,7 @@ class TatRegisterExcelExportService
     }
 
     /** @return array<int, string> */
-    private function headers(): array
+    public function headers(): array
     {
         return [
             'NO', 'NO/BLN', 'BNNK', 'NO REGISTER', 'NAMA', 'NIK', 'TANGGAL LAHIR',
@@ -40,50 +40,50 @@ class TatRegisterExcelExportService
     }
 
     /** @return array<int, string> */
-    private function row(TatRegister $record, int $number): array
+    public function row(TatRegister $record, int $number): array
     {
         return [
             (string) $number,
-            (string) ($record->no_bln ?? '—'),
-            $record->bnnk?->name ?? '—',
-            $record->no_register ?? '—',
-            $record->nama ?? '—',
-            $record->nik ?? '—',
-            $record->tanggal_lahir?->format('d/m/Y') ?? '—',
-            $record->tanggal_pelaksanaan?->format('d/m/Y') ?? '—',
-            $record->no_lkn_lp_li ?? '—',
-            $record->pasal_yang_disangkakan ?? '—',
+            (string) ($record->no_bln ?? 'Belum diisi'),
+            $record->bnnk?->name ?? 'Belum diisi',
+            $record->no_register ?? 'Belum diisi',
+            $record->nama ?? 'Belum diisi',
+            $record->nik ?? 'Belum diisi',
+            $record->tanggal_lahir?->format('d/m/Y') ?? 'Belum diisi',
+            $record->tanggal_pelaksanaan?->format('d/m/Y') ?? 'Belum diisi',
+            $record->no_lkn_lp_li ?? 'Belum diisi',
+            $record->pasal_yang_disangkakan ?? 'Belum diisi',
             $this->narcoticDetails($record),
             $this->narcoticQuantities($record),
             $this->narcoticUnits($record),
-            $record->no_handphone ?? '—',
-            $record->hasil_asesmen_hukum ?? '—',
-            $record->hasil_asesmen_medis ?? '—',
-            $record->rekomendasi_tat?->label() ?? '—',
-            $record->pelaksanaan_rekomendasi?->label() ?? '—',
-            $record->hasil_rekom_tat ?? '—',
-            $record->keterangan ?? '—',
+            $record->no_handphone ?? 'Belum diisi',
+            $record->hasil_asesmen_hukum ?? 'Belum diisi',
+            $record->hasil_asesmen_medis ?? 'Belum diisi',
+            $record->rekomendasi_tat?->label() ?? 'Belum diisi',
+            $record->pelaksanaan_rekomendasi?->label() ?? 'Belum diisi',
+            $record->hasil_rekom_tat ?? 'Belum diisi',
+            $record->keterangan ?? 'Belum diisi',
         ];
     }
 
     private function narcoticDetails(TatRegister $record): string
     {
         return $record->narcotics->map(function ($narcotic): string {
-            $name = $narcotic->narcoticType?->name ?? '—';
+            $name = $narcotic->narcoticType?->name ?? 'Belum diisi';
             $quantity = $narcotic->jumlah === null ? null : number_format((float) $narcotic->jumlah, 3, '.', '');
             $unit = $narcotic->unit?->name;
 
             return $quantity === null ? $name : $name.' ('.$quantity.($unit ? ' '.$unit : '').')';
-        })->implode('; ') ?: '—';
+        })->implode(', ') ?: 'Belum diisi';
     }
 
     private function narcoticQuantities(TatRegister $record): string
     {
-        return $record->narcotics->map(fn ($narcotic): string => $narcotic->jumlah === null ? '—' : number_format((float) $narcotic->jumlah, 3, '.', ''))->implode('; ') ?: '—';
+        return $record->narcotics->map(fn ($narcotic): string => $narcotic->jumlah === null ? 'Belum diisi' : number_format((float) $narcotic->jumlah, 3, '.', ''))->implode(', ') ?: 'Belum diisi';
     }
 
     private function narcoticUnits(TatRegister $record): string
     {
-        return $record->narcotics->map(fn ($narcotic): string => $narcotic->unit?->name ?? '—')->implode('; ') ?: '—';
+        return $record->narcotics->map(fn ($narcotic): string => $narcotic->unit?->name ?? 'Belum diisi')->implode(', ') ?: 'Belum diisi';
     }
 }

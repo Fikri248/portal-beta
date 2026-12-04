@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', ($pageTitle ?? 'Register TAT').' — Portal TAT BNNP Jawa Timur')
+@section('title', ($pageTitle ?? 'Register TAT').' | Portal TAT BNNP Jawa Timur')
 @section('content')
 
 {{-- Header Halaman --}}
@@ -78,7 +78,7 @@
         @foreach($records as $record)
             <tr class="align-top transition-colors hover:bg-slate-50" style="border-bottom: 1px solid #f1f5f9;">
                 <td class="table-cell whitespace-nowrap px-5 py-4 font-bold text-slate-900" style="color: #0f172a;">
-                    {{ $record->no_register ?? '—' }}
+                    {{ $record->no_register ?? 'Belum diisi' }}
                     @if($record->no_bln)
                         <div class="mt-0.5 text-xs font-medium text-slate-400">BLN: {{ $record->no_bln }}</div>
                     @endif
@@ -91,10 +91,10 @@
                     <span class="font-medium">{{ $record->bnnk->name }}</span>
                 </td>
                 <td class="table-cell whitespace-nowrap px-5 py-4 text-center text-sm text-slate-600">
-                    {{ $record->tanggal_pelaksanaan?->translatedFormat('d M Y') ?? '—' }}
+                    {{ $record->tanggal_pelaksanaan?->translatedFormat('d M Y') ?? 'Belum diisi' }}
                 </td>
                 <td class="table-cell px-5 py-4 text-center">
-                    <x-badge :status="$record->status->value" :label="$record->status?->label() ?? '—'" />
+                    <x-badge :status="$record->status->value" :label="$record->status?->label() ?? 'Belum diisi'" />
                 </td>
                 <td class="table-cell whitespace-nowrap px-5 py-4 text-center">
                     <div class="flex flex-wrap items-center justify-center gap-1.5">

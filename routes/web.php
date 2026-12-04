@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function () {
  Route::get('profile/password',[PasswordController::class,'edit'])->name('password.edit');
  Route::put('profile/password',[PasswordController::class,'update'])->name('password.update');
  Route::get('laporan/register-tat',[TatRegisterReportController::class,'index'])->name('reports.tat.index');
+ Route::get('laporan/register-tat/preview/{format}',[TatRegisterReportController::class,'preview'])->whereIn('format', ['excel', 'pdf'])->name('reports.tat.preview');
  Route::get('laporan/register-tat/export/excel',[TatRegisterReportController::class,'exportExcel'])->name('reports.tat.export.excel');
  Route::get('laporan/register-tat/export/pdf',[TatRegisterReportController::class,'exportPdf'])->name('reports.tat.export.pdf');
  Route::middleware('role:bnnp')->group(function () {
