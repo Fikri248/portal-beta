@@ -27,6 +27,7 @@
 
 @layer base {
     * { @apply border-slate-200; }
+    body { font-variant-ligatures: none; }
     ::selection { @apply bg-bnn-200 text-bnn-950; }
 
     /* Tabel responsif: area scroll horizontal yang bisa diakses keyboard + hint. */

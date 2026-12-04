@@ -1,3 +1,5 @@
+import { initializeRegisterPreview } from './register-preview';
+
 // Keep every input mounted so navigation preserves values and selected files.
 const initializeRegisterWizard = () => {
     const form = document.querySelector('[data-register-wizard]');
@@ -24,7 +26,7 @@ const initializeRegisterWizard = () => {
         previous.hidden = current === 0;
         next.hidden = current === panels.length - 1;
         final.hidden = current !== panels.length - 1;
-        progress.textContent = `Tahap ${current + 1} dari ${panels.length} — ${steps[current].textContent.trim().replace(/^\d+\.\s*/, '')}`;
+        progress.textContent = `Tahap ${current + 1} dari ${panels.length} | ${steps[current].textContent.trim().replace(/^\d+\.\s*/, '')}`;
         if (focus) {
             const heading = panels[current].querySelector('h2');
             heading.tabIndex = -1;
@@ -112,10 +114,7 @@ const initializeRegisterWizard = () => {
     previous.addEventListener('click', () => show(current - 1, true));
     next.addEventListener('click', () => advance(current + 1));
     steps.forEach((step, index) => step.addEventListener('click', () => advance(index)));
-    form.addEventListener('submit', event => {
-        const draft = event.submitter?.value === 'draft';
-        if (!validate(panels.map((_, index) => index), draft)) event.preventDefault();
-    });
+    initializeRegisterPreview(form, draft => validate(panels.map((_, index) => index), draft));
     const revalidate = event => {
         if (event.target.dataset.validationTouched) displayError(event.target, message(event.target, draftValidation));
         const row = event.target.closest('.narcotic-row');

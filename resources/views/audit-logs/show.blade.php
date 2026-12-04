@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Detail Log Audit — Portal TAT')
+@section('title', 'Detail Log Audit | Portal TAT')
 
 @section('content')
 <x-page-header title="Detail Log Audit" description="Rincian teknis dan perubahan data dari satu aktivitas." />
@@ -16,11 +16,11 @@
                 <div><dt class="text-xs font-semibold text-slate-500">Waktu</dt><dd class="mt-1 text-sm font-medium text-slate-800">{{ \App\Support\ApplicationDateTime::format($auditLog->created_at, 'd/m/Y H:i:s') }}</dd></div>
                 <div><dt class="text-xs font-semibold text-slate-500">Aktivitas</dt><dd class="mt-1 text-sm font-semibold text-slate-800">{{ $auditLog->actionLabel() }}</dd></div>
                 <div><dt class="text-xs font-semibold text-slate-500">Pelaku</dt><dd class="mt-1 text-sm font-medium text-slate-800">{{ $auditLog->user?->name ?? 'System' }}</dd></div>
-                <div><dt class="text-xs font-semibold text-slate-500">Email</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->user?->email ?? '—' }}</dd></div>
-                <div><dt class="text-xs font-semibold text-slate-500">Role</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->user?->role?->label() ?? '—' }}</dd></div>
-                <div><dt class="text-xs font-semibold text-slate-500">BNNK</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->bnnk?->name ?? '—' }}</dd></div>
-                <div><dt class="text-xs font-semibold text-slate-500">Entitas</dt><dd class="mt-1 text-sm text-slate-700">{{ match($auditLog->entity_type) { 'TatRegister' => 'Register TAT', 'User' => 'User', default => $auditLog->entity_type ?? '—' } }}</dd></div>
-                <div><dt class="text-xs font-semibold text-slate-500">ID Referensi</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->entity_id ?? '—' }}</dd></div>
+                <div><dt class="text-xs font-semibold text-slate-500">Email</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->user?->email ?? 'Belum diisi' }}</dd></div>
+                <div><dt class="text-xs font-semibold text-slate-500">Role</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->user?->role?->label() ?? 'Belum diisi' }}</dd></div>
+                <div><dt class="text-xs font-semibold text-slate-500">BNNK</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->bnnk?->name ?? 'Belum diisi' }}</dd></div>
+                <div><dt class="text-xs font-semibold text-slate-500">Entitas</dt><dd class="mt-1 text-sm text-slate-700">{{ match($auditLog->entity_type) { 'TatRegister' => 'Register TAT', 'User' => 'User', default => $auditLog->entity_type ?? 'Belum diisi' } }}</dd></div>
+                <div><dt class="text-xs font-semibold text-slate-500">ID Referensi</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->entity_id ?? 'Belum diisi' }}</dd></div>
                 @if($auditLog->description)<div class="sm:col-span-2"><dt class="text-xs font-semibold text-slate-500">Catatan</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->description }}</dd></div>@endif
             </dl>
         </x-card>
@@ -58,8 +58,8 @@
 
         <x-card title="Konteks Permintaan">
             <dl class="space-y-4">
-                <div><dt class="text-xs font-semibold text-slate-500">Alamat IP</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->ip_address ?? '—' }}</dd></div>
-                <div><dt class="text-xs font-semibold text-slate-500">User-Agent</dt><dd class="mt-1 break-words text-sm text-slate-700">{{ $auditLog->user_agent ?? '—' }}</dd></div>
+                <div><dt class="text-xs font-semibold text-slate-500">Alamat IP</dt><dd class="mt-1 text-sm text-slate-700">{{ $auditLog->ip_address ?? 'Belum diisi' }}</dd></div>
+                <div><dt class="text-xs font-semibold text-slate-500">User-Agent</dt><dd class="mt-1 break-words text-sm text-slate-700">{{ $auditLog->user_agent ?? 'Belum diisi' }}</dd></div>
             </dl>
         </x-card>
     </div>

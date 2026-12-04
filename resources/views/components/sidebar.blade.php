@@ -22,6 +22,12 @@
         <div>
             <p class="mb-2 px-3 text-xs font-semibold text-slate-400">Pengelolaan Register TAT</p>
             <div class="space-y-1">
+                @if(auth()->user()->isBnnk())
+                    <x-sidebar-link :href="route('tat-registers.import.index')" :active="request()->routeIs('tat-registers.import.*')">
+                        <x-slot:icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg></x-slot:icon>
+                        Import Data Excel
+                    </x-sidebar-link>
+                @endif
                 <x-sidebar-link :href="route('tat-registers.index')" :active="request()->routeIs('tat-registers.index','tat-registers.show','tat-registers.edit','tat-registers.create')">
                     <x-slot:icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Zm0 0V21m0 0h16"/></svg></x-slot:icon>
                     Data Register TAT
@@ -31,7 +37,7 @@
                     Draft Belum Lengkap
                 </x-sidebar-link>
                 <x-sidebar-link :href="route('tat-registers.archive')" :active="request()->routeIs('tat-registers.archive')">
-                    <x-slot:icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></x-slot:icon>
+                    <x-slot:icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/></svg></x-slot:icon>
                     Arsip Data
                 </x-sidebar-link>
                 <x-sidebar-link :href="route('tat-registers.search')" :active="request()->routeIs('tat-registers.search')">
@@ -42,12 +48,6 @@
                     <x-slot:icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8V3"/></svg></x-slot:icon>
                     Laporan Rekapitulasi
                 </x-sidebar-link>
-                @if(auth()->user()->isBnnk())
-                    <x-sidebar-link :href="route('tat-registers.import.index')" :active="request()->routeIs('tat-registers.import.*')">
-                        <x-slot:icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg></x-slot:icon>
-                        Import Data Excel
-                    </x-sidebar-link>
-                @endif
             </div>
         </div>
 

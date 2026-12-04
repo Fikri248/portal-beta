@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Profil Akun — Portal TAT')
+@section('title', 'Profil Akun | Portal TAT')
 
 @section('content')
 <x-page-header title="Profil Akun" description="Perbarui nama dan email akun Anda. Hak akses dikelola berdasarkan kewenangan sistem." />

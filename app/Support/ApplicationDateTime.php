@@ -10,7 +10,7 @@ final class ApplicationDateTime
     public static function format(?DateTimeInterface $value, string $format = 'd/m/Y H:i', bool $includeTimezone = true): string
     {
         if ($value === null) {
-            return '—';
+            return 'Belum diisi';
         }
 
         $date = Carbon::instance($value)->setTimezone(config('app.timezone'))->locale('id');

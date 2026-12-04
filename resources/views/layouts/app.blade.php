@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Portal TAT — BNNP Jawa Timur')</title>
+    <title>@yield('title', 'Portal TAT | BNNP Jawa Timur')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
@@ -61,9 +61,9 @@
             <x-topbar />
             <main class="py-5">
                 <x-container>
-                    @if (session('success'))<x-alert type="success" class="mb-6 shadow-sm border border-emerald-200">{{ session('success') }}</x-alert>@endif
-                    @if (session('error'))<x-alert type="error" class="mb-6 shadow-sm border border-rose-200">{{ session('error') }}</x-alert>@endif
-                    @if (session('warning'))<x-alert type="warning" class="mb-6 shadow-sm border border-amber-200">{{ session('warning') }}</x-alert>@endif
+                    @if (session('success'))<x-alert dismissible type="success" class="mb-6 shadow-sm border border-emerald-200">{{ session('success') }}</x-alert>@endif
+                    @if (session('error'))<x-alert dismissible type="error" class="mb-6 shadow-sm border border-rose-200">{{ session('error') }}</x-alert>@endif
+                    @if (session('warning'))<x-alert dismissible type="warning" class="mb-6 shadow-sm border border-amber-200">{{ session('warning') }}</x-alert>@endif
                     @if ($errors->any())
                         <x-alert type="error" class="mb-6 shadow-sm border border-rose-200"><p class="font-semibold text-rose-900">Periksa kembali data yang dimasukkan.</p><ul class="mt-2 list-disc space-y-1 pl-5 text-rose-800 text-sm">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></x-alert>
                     @endif

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Laporan Register TAT — Portal TAT')
+@section('title', 'Laporan Register TAT | Portal TAT')
 
 @section('content')
     @php($exportQuery = request()->except('page'))
@@ -8,8 +8,8 @@
     <x-page-header title="Laporan Register TAT" description="Rekap register berstatus Final menurut tanggal pelaksanaan. Draft dan data arsip tidak ikut dihitung.">
         <x-slot:actions>
             <div class="flex flex-wrap items-center justify-end gap-2 sm:flex-nowrap">
-                <a href="{{ route('reports.tat.export.excel', $exportQuery) }}" class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg border border-emerald-200 bg-emerald-50 px-4 text-sm font-semibold text-emerald-700 hover:bg-emerald-100" style="text-decoration: none;">Ekspor Excel</a>
-                <a href="{{ route('reports.tat.export.pdf', $exportQuery) }}" class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white transition hover:opacity-90" style="background-color: #0984E2; border-radius: 0.5rem; text-decoration: none;">Ekspor PDF</a>
+                <a href="{{ route('reports.tat.preview', [...$exportQuery, 'format' => 'excel']) }}" class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg border border-emerald-200 bg-emerald-50 px-4 text-sm font-semibold text-emerald-700 hover:bg-emerald-100" style="text-decoration: none;">Ekspor Excel</a>
+                <a href="{{ route('reports.tat.preview', [...$exportQuery, 'format' => 'pdf']) }}" class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white transition hover:opacity-90" style="background-color: #0984E2; border-radius: 0.5rem; text-decoration: none;">Ekspor PDF</a>
             </div>
         </x-slot:actions>
     </x-page-header>
@@ -110,8 +110,8 @@
                 </x-slot:head>
                 @foreach($records as $record)
                     <tr class="align-top hover:bg-slate-50">
-                        <td class="table-cell whitespace-nowrap px-5 py-4 text-center text-slate-600">{{ $record->no_bln ?? '—' }}</td>
-                        <td class="table-cell whitespace-nowrap px-5 py-4 font-semibold text-slate-800"><a href="{{ route('tat-registers.show', $record) }}" class="hover:underline">{{ $record->no_register ?? '—' }}</a></td>
+                        <td class="table-cell whitespace-nowrap px-5 py-4 text-center text-slate-600">{{ $record->no_bln ?? 'Belum diisi' }}</td>
+                        <td class="table-cell whitespace-nowrap px-5 py-4 font-semibold text-slate-800"><a href="{{ route('tat-registers.show', $record) }}" class="hover:underline">{{ $record->no_register ?? 'Belum diisi' }}</a></td>
                         <td class="table-cell px-5 py-4 text-slate-700">
                             <span class="font-medium text-slate-900">{{ $record->nama ?? 'Belum diisi' }}</span>
                             <div class="table-sub mt-0.5 font-mono text-slate-400">{{ $record->nik ?? 'NIK belum tersedia' }}</div>
@@ -119,15 +119,15 @@
                         @if(auth()->user()->isBnnp())
                             <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->bnnk->name }}</td>
                         @endif
-                        <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->tanggal_pelaksanaan?->translatedFormat('d M Y') ?? '—' }}</td>
+                        <td class="table-cell whitespace-nowrap px-5 py-4 text-slate-600">{{ $record->tanggal_pelaksanaan?->translatedFormat('d M Y') ?? 'Belum diisi' }}</td>
                         <td class="table-cell px-5 py-4 text-slate-600">
                             @if($record->narcotics->isEmpty())
-                                <span class="text-slate-400">—</span>
+                                <span class="text-slate-400">Belum diisi</span>
                             @else
                                 <div class="space-y-1">
                                     @foreach($record->narcotics as $narcotic)
                                         <div>
-                                            <div>{{ $narcotic->narcoticType?->name ?? '—' }}</div>
+                                            <div>{{ $narcotic->narcoticType?->name ?? 'Belum diisi' }}</div>
                                             @if($narcotic->jumlah !== null)
                                                 <div class="table-sub mt-0.5 text-slate-400">({{ number_format((float) $narcotic->jumlah, 3, '.', '') }} {{ $narcotic->unit?->name ?? '' }})</div>
                                             @endif
@@ -136,9 +136,9 @@
                                 </div>
                             @endif
                         </td>
-                        <td class="table-cell px-5 py-4 text-slate-600">{{ $record->rekomendasi_tat?->label() ?? '—' }}</td>
-                        <td class="table-cell px-5 py-4 text-slate-600">{{ $record->pelaksanaan_rekomendasi?->label() ?? '—' }}</td>
-                        <td class="table-cell px-5 py-4 leading-relaxed text-slate-600">{{ $record->hasil_rekom_tat ?? '—' }}</td>
+                        <td class="table-cell px-5 py-4 text-slate-600">{{ $record->rekomendasi_tat?->label() ?? 'Belum diisi' }}</td>
+                        <td class="table-cell px-5 py-4 text-slate-600">{{ $record->pelaksanaan_rekomendasi?->label() ?? 'Belum diisi' }}</td>
+                        <td class="table-cell px-5 py-4 leading-relaxed text-slate-600">{{ $record->hasil_rekom_tat ?? 'Belum diisi' }}</td>
                     </tr>
                 @endforeach
             </x-table>

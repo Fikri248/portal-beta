@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ganti Password — Portal TAT')
+@section('title', 'Ganti Password | Portal TAT')
 
 @section('content')
 <x-page-header title="Ganti Password" description="Pastikan password baru hanya diketahui oleh Anda dan tidak digunakan ulang di tempat lain." />

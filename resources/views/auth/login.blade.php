@@ -1,5 +1,5 @@
 @extends('layouts.guest')
-@section('title', 'Masuk — Portal TAT BNNP Jawa Timur')
+@section('title', 'Masuk | Portal TAT BNNP Jawa Timur')
 @section('content')
 <div class="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(420px,520px)]">
     <div class="relative hidden flex-col justify-between overflow-hidden bg-bnn-800 p-10 text-white lg:flex xl:p-16">
